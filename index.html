@@ -6,504 +6,708 @@
 <title>Jalil Ahmed — Chrome Extension, QR Menu & AI Chatbot Developer | Chattogram</title>
 <meta name="description" content="জলিল আহমেদ — চট্টগ্রাম থেকে Chrome Extension, QR মেনু/ওয়েবসাইট ও AI চ্যাটবট বানাই। লাইভ ডেমো দেখুন। Jalil Ahmed builds Chrome extensions, QR menus, websites and AI chatbots from Chattogram, Bangladesh.">
 <link rel="stylesheet" href="assets/fonts.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%2317130e%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-family=%27Arial Black%27 font-size=%2734%27 fill=%27%23f4eee4%27 text-anchor=%27middle%27%3EJ%3C/text%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%276%27 fill=%27%23e8442e%27/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317130e'/%3E%3Ctext x='32' y='44' font-family='Arial Black' font-size='34' fill='%23f4eee4' text-anchor='middle'%3EJ%3C/text%3E%3Ccircle cx='50' cy='50' r='6' fill='%23e8442e'/%3E%3C/svg%3E">
 <style>
-:root{--cream:#f4eee4;--cream2:#ece2d0;--ink:#17130e;--dark:#12100d;--dark2:#1c1915;--accent:#e8442e;--accent2:#ff5a3c;--muted:#6b5f4e;--muted-d:#b8ab96;--line:#17130e22;--echo:0px}
+:root{--cream:#f4eee4;--cream2:#ece1cd;--ink:#17130e;--dark:#12100d;--dark2:#1d1a15;--accent:#e8442e;--accent2:#ff5a3c;--muted:#655842;--muted-d:#bdb09a;--line:#17130e22}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-html,body{overflow-x:clip}body{background:var(--cream);color:var(--ink);font-family:'Hind Siliguri',system-ui,sans-serif;line-height:1.55}
+html,body{overflow-x:clip}
+body{background:var(--cream);color:var(--ink);font-family:'Hind Siliguri',system-ui,sans-serif;line-height:1.55}
 ::selection{background:var(--accent);color:#fff}
 img{max-width:100%;display:block}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 6vw}
-.eyebrow{font-family:'Space Grotesk',monospace;text-transform:uppercase;letter-spacing:.22em;font-size:12px;font-weight:700}
-.eyebrow::before{content:"— ";color:var(--accent)}
-h2.title{font-family:Syne,'Hind Siliguri',sans-serif;font-size:clamp(38px,6.5vw,76px);line-height:1.04;font-weight:800;margin:14px 0 18px}
-.ghost{position:relative;display:inline-block}
-.ghost::before,.ghost::after{content:attr(data-text);position:absolute;left:0;top:0;width:100%;pointer-events:none;white-space:nowrap}
-.ghost::before{transform:translateX(calc(var(--echo)*-1));opacity:.28;color:var(--accent);z-index:-1}
-.ghost::after{transform:translateX(calc(var(--echo)*-2));opacity:.14;color:var(--accent);z-index:-2}
-.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:15px 30px;font-weight:700;font-size:17px;text-decoration:none;border:2px solid var(--ink);transition:transform .2s,background .2s,color .2s;cursor:pointer;background:transparent;color:var(--ink);font-family:inherit}
+/* eyebrow: NEVER letter-space Bangla (splits conjuncts) */
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:16px;color:var(--ink);background:#fff8;border:1.5px solid var(--line);border-radius:999px;padding:7px 18px 7px 14px}
+.eyebrow::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 #e8442e66;animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px #e8442e00}100%{box-shadow:0 0 0 0 #e8442e00}}
+html[lang=en] .eyebrow{font-family:'Space Grotesk',sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:13px}
+.dark .eyebrow{color:var(--cream);background:#ffffff10;border-color:#ffffff2a}
+h2.title{font-family:Syne,'Hind Siliguri',sans-serif;font-size:clamp(36px,6vw,72px);line-height:1.08;font-weight:800;margin:18px 0 16px}
+h2.title .red{color:var(--accent)}
+.dark h2.title .red{color:var(--accent2)}
+.lead{font-size:19px;max-width:660px;color:var(--muted)}
+.dark .lead{color:var(--muted-d)}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:15px 30px;font-weight:700;font-size:17px;text-decoration:none;border:2px solid var(--ink);transition:transform .2s,background .2s,color .2s,box-shadow .2s;cursor:pointer;background:transparent;color:var(--ink);font-family:inherit}
 .btn:hover{transform:translateY(-3px)}
-.btn.red{background:var(--accent);border-color:var(--accent);color:#fff}
-.btn.dark{background:var(--ink);color:var(--cream)}
+.btn.red{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 14px 30px #e8442e40}
+.btn.red:hover{box-shadow:0 20px 38px #e8442e55}
 .btn.light{border-color:var(--cream);color:var(--cream)}
 .btn.light:hover{background:var(--cream);color:var(--ink)}
-/* header */
-header{position:fixed;inset:0 0 auto 0;z-index:60;padding:16px 0;transition:background .3s,box-shadow .3s}
-header.scrolled{background:#f4eee4e8;backdrop-filter:blur(12px);box-shadow:0 8px 30px #17130e14}
-.head-in{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.logo{font-family:Syne,sans-serif;font-weight:800;font-size:20px;text-decoration:none;letter-spacing:.02em;white-space:nowrap}
+/* ===== header: always visible ===== */
+header{position:fixed;inset:0 0 auto 0;z-index:80;background:#f4eee4e6;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 6px 28px #17130e12;border-bottom:1px solid var(--line)}
+.head-in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:12px;padding-bottom:12px}
+.logo{font-family:Syne,sans-serif;font-weight:800;font-size:20px;text-decoration:none;white-space:nowrap}
 .logo b{color:var(--accent)}
-nav.main{position:relative;display:flex;gap:4px;background:#17130e0d;border:1px solid var(--line);border-radius:999px;padding:5px}
-nav.main a{position:relative;z-index:2;text-decoration:none;font-weight:600;font-size:15.5px;padding:8px 18px;border-radius:999px;transition:color .25s;white-space:nowrap}
+nav.main{position:relative;display:flex;gap:2px;background:#17130e0d;border:1px solid var(--line);border-radius:999px;padding:5px}
+nav.main a{position:relative;z-index:2;text-decoration:none;font-weight:600;font-size:15.5px;padding:8px 17px;border-radius:999px;transition:color .25s;white-space:nowrap}
 nav.main a.active{color:var(--cream)}
-#navPill{position:absolute;top:5px;left:5px;height:calc(100% - 10px);background:var(--ink);border-radius:999px;transition:left .45s cubic-bezier(.6,0,.2,1.4),width .45s cubic-bezier(.6,0,.2,1.4);z-index:1}
+#navPill{position:absolute;top:5px;left:5px;height:calc(100% - 10px);background:var(--ink);border-radius:999px;transition:left .45s cubic-bezier(.6,0,.2,1.3),width .45s cubic-bezier(.6,0,.2,1.3);z-index:1}
 .head-right{display:flex;gap:10px;align-items:center}
-.lang{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden;font-weight:700}
-.lang button{border:0;background:transparent;padding:8px 15px;cursor:pointer;font-family:inherit;font-weight:700;font-size:14.5px}
+.lang{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden;font-weight:700;background:#fff6}
+.lang button{border:0;background:transparent;padding:7px 14px;cursor:pointer;font-family:inherit;font-weight:700;font-size:14.5px;color:var(--ink)}
 .lang button.on{background:var(--ink);color:var(--cream)}
-.head-cta{padding:11px 22px;font-size:15.5px}
-@media(max-width:900px){nav.main{display:none}.head-cta{display:none}}
-/* hero */
-#hero{position:relative;height:260vh}
-.hero-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(900px 600px at 82% 30%,#f7dfc9 0%,transparent 60%),var(--cream)}
-#particles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.hero-name{position:absolute;left:5vw;top:8.5vh;font-family:Syne,sans-serif;font-weight:800;line-height:.92;font-size:clamp(56px,10vw,152px);letter-spacing:-.01em;z-index:1}
-.hero-name .outline{display:block;color:transparent;-webkit-text-stroke:2px #17130e66}
-.hero-name .bar{position:absolute;left:.06em;top:-4%;width:.055em;height:108%;background:var(--accent);z-index:2}
-.hero-portrait{position:absolute;right:2vw;bottom:0;height:92vh;z-index:3;pointer-events:none;filter:drop-shadow(0 30px 50px #17130e33)}
-.hero-portrait img{position:absolute;bottom:0;right:0;height:100%;width:auto;max-width:none;opacity:0;-webkit-mask-image:linear-gradient(to bottom,#000 88%,transparent 99%);mask-image:linear-gradient(to bottom,#000 88%,transparent 99%)}
-.hero-portrait img:first-child{opacity:1}
-.hero-copy{position:absolute;left:6vw;bottom:5vh;max-width:600px;z-index:4;text-shadow:0 0 14px var(--cream),0 0 6px var(--cream)}
-.hero-panel{position:absolute;left:0;bottom:0;width:100%;opacity:0;transform:translateY(24px);pointer-events:none}
-.hero-panel.on{opacity:1;transform:none;pointer-events:auto;position:relative;transition:opacity .5s,transform .5s}
-.hero-panel .greet{font-size:clamp(19px,2.4vw,24px);font-weight:600}
-.hero-panel h1{font-family:Syne,'Hind Siliguri',sans-serif;font-size:clamp(30px,3.6vw,48px);line-height:1.12;font-weight:800;margin:10px 0 14px}
-.hero-panel h1 span{color:var(--accent)}
-.hero-panel p{color:var(--muted);font-size:18px;max-width:480px}
+.head-cta{padding:10px 20px;font-size:15.5px}
+.burger{display:none;width:46px;height:46px;border:2px solid var(--ink);border-radius:14px;background:#fff6;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.burger span{display:block;width:20px;height:2.5px;background:var(--ink);border-radius:2px;transition:transform .3s,opacity .3s}
+.burger.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.mobile-menu{display:none;flex-direction:column;gap:4px;padding:8px 6vw 18px}
+.mobile-menu.open{display:flex}
+.mobile-menu a{text-decoration:none;font-weight:700;font-size:19px;padding:13px 18px;border-radius:16px;border:1.5px solid var(--line);background:#fff7}
+.mobile-menu a.active{background:var(--ink);color:var(--cream)}
+@media(max-width:1020px){nav.main{display:none}.head-cta{display:none}.burger{display:flex}}
+@media(max-width:560px){.logo{font-size:16.5px}.lang button{padding:6px 10px;font-size:13.5px}.burger{width:42px;height:42px}.head-in{gap:8px}}
+/* ===== hero: ONE screen, no sticky ===== */
+#hero{position:relative;overflow:hidden;background:radial-gradient(1000px 640px at 85% 18%,#f8e2c6 0%,transparent 60%),radial-gradient(700px 500px at 5% 95%,#f3d9c8 0%,transparent 55%),var(--cream)}
+#gl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-in{position:relative;z-index:2;display:grid;grid-template-columns:1.08fr .92fr;gap:4vw;align-items:center;min-height:100svh;padding-top:118px;padding-bottom:56px}
+.hero-name{font-family:Syne,sans-serif;font-weight:800;line-height:.94;font-size:clamp(54px,7.6vw,116px);margin:20px 0 4px;position:relative}
+.hero-name .outline{display:block;color:transparent;-webkit-text-stroke:2.5px #17130e59}
+.hero-name .bar{position:absolute;left:-.14em;top:2%;width:.05em;height:96%;background:var(--accent);border-radius:4px}
+.greet{font-size:clamp(19px,2.2vw,23px);font-weight:600;margin-top:16px}
+.hero-in h1{font-family:Syne,'Hind Siliguri',sans-serif;font-size:clamp(28px,3.4vw,44px);line-height:1.16;font-weight:800;margin:8px 0 12px}
+.hero-in h1 span{color:var(--accent)}
+.hero-sub{color:var(--muted);font-size:18px;max-width:520px}
 .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
-.hero-stats{display:flex;gap:34px;flex-wrap:wrap;margin-top:34px;border-top:1.5px solid var(--line);padding-top:20px}
+.hero-stats{display:flex;gap:36px;flex-wrap:wrap;margin-top:36px;border-top:1.5px solid var(--line);padding-top:20px}
 .stat b{font-family:Syne,sans-serif;font-size:34px;display:block;line-height:1}
 .stat b i{color:var(--accent);font-style:normal}
 .stat small{color:var(--muted);font-weight:600}
-.scroll-hint{position:absolute;right:6vw;bottom:26px;z-index:5;font-family:'Space Grotesk',monospace;font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);writing-mode:vertical-rl}
-@media(max-width:820px){
- #hero{height:auto}
- .hero-stage{position:relative;height:auto;min-height:100svh;padding:104px 0 40px}
- .hero-name{position:relative;left:6vw;top:0;font-size:16.5vw;width:fit-content;max-width:88vw}
- .hero-portrait{position:relative;right:auto;height:52vh;margin:6px auto 0;width:fit-content}
- .hero-portrait img{position:relative;height:100%}
- .hero-portrait img:not(:nth-child(2)){display:none}
- .hero-portrait img:nth-child(2){opacity:1}
- .hero-copy{position:relative;left:auto;bottom:auto;padding:10px 6vw 0;max-width:none}
- .hero-panel{display:none}.hero-panel:first-child{display:block;opacity:1;transform:none;pointer-events:auto}
- .scroll-hint{display:none}
+/* framed portrait card with 3D tilt */
+.hero-visual{position:relative;perspective:1100px;justify-self:center;width:min(430px,88vw)}
+.photo-card{position:relative;border-radius:30px;overflow:hidden;border:6px solid #fff;box-shadow:0 40px 80px #17130e38,0 8px 22px #17130e26;transform-style:preserve-3d;will-change:transform;background:#cfe5ef}
+.photo-card img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.photo-card .shine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffffff38 48%,transparent 62%);transform:translateX(-120%);pointer-events:none}
+.photo-name{position:absolute;left:16px;bottom:16px;background:#17130ed9;color:var(--cream);border-radius:16px;padding:10px 18px;backdrop-filter:blur(6px);transform:translateZ(46px)}
+.photo-name b{font-family:Syne,sans-serif;font-size:18px;display:block;line-height:1.15}
+.photo-name small{color:var(--muted-d);font-weight:600}
+.chip{position:absolute;z-index:3;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:9px 18px;font-weight:700;font-size:15px;box-shadow:0 16px 34px #17130e26;animation:floaty 4.5s ease-in-out infinite;white-space:nowrap}
+.chip.c1{top:6%;left:-9%}
+.chip.c2{top:44%;right:-11%;animation-delay:-1.5s}
+.chip.c3{bottom:24%;left:-15%;animation-delay:-3s}
+.chip i{color:var(--accent);font-style:normal}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-13px) rotate(1.2deg)}}
+.ring-badge{position:absolute;top:-34px;right:-16px;width:104px;height:104px;z-index:4;animation:spin 16s linear infinite}
+.ring-badge text{font-family:'Space Grotesk',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.24em;fill:var(--ink)}
+.ring-badge .core{fill:var(--accent)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:900px){
+ .hero-in{grid-template-columns:1fr;min-height:0;padding-top:104px;gap:44px}
+ .hero-visual{order:2;width:min(380px,86vw)}
+ .chip.c1{left:-2%}.chip.c2{right:-2%}.chip.c3{left:-3%}
+ .hero-name{font-size:14.2vw}
 }
+/* marquee */
+.marquee{background:var(--ink);color:var(--cream);overflow:hidden;padding:16px 0;transform:rotate(-1.1deg) scale(1.02);position:relative;z-index:3;box-shadow:0 18px 40px #17130e30}
+.marquee-track{display:flex;gap:0;width:max-content;animation:marq 26s linear infinite;font-family:Syne,'Hind Siliguri',sans-serif;font-weight:800;font-size:21px;white-space:nowrap}
+.marquee-track span{padding:0 22px}
+.marquee-track i{color:var(--accent2);font-style:normal}
+@keyframes marq{to{transform:translateX(-50%)}}
 /* sections */
-section{padding:110px 0;position:relative;scroll-margin-top:70px}
+section{padding:104px 0;position:relative;scroll-margin-top:76px}
 .dark{background:var(--dark);color:var(--cream)}
-.dark .eyebrow{color:var(--muted-d)}
-.lead{font-size:19px;max-width:640px;color:var(--muted)}
-.dark .lead{color:var(--muted-d)}
+.sec-tag{font-family:'Space Grotesk',monospace;font-weight:700;color:var(--accent);font-size:15px}
+.dark .sec-tag{color:var(--accent2)}
+/* about */
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:4.5vw;align-items:start;margin-top:14px}
+.about-photo{border-radius:28px;overflow:hidden;border:6px solid #fff;box-shadow:0 34px 70px #17130e2e;transform:rotate(-2deg)}
+.about-photo img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.about-facts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.fact{background:#fff8;border:1.5px solid var(--line);border-radius:18px;padding:16px 20px}
+.fact small{color:var(--muted);font-weight:700;display:block}
+.fact b{font-size:18px}
+.timeline{margin-top:38px;border-left:3px solid var(--line);padding-left:28px;display:grid;gap:30px}
+.tl{position:relative}
+.tl::before{content:"";position:absolute;left:-37.5px;top:7px;width:16px;height:16px;border-radius:50%;background:var(--accent);border:3.5px solid var(--cream);box-shadow:0 0 0 2px var(--accent)}
+.tl small{color:var(--accent);font-weight:700;font-size:15px}
+.tl h3{font-size:23px;margin:3px 0 6px}
+.tl p{color:var(--muted);font-size:16.5px;max-width:600px}
+@media(max-width:900px){.about-grid{grid-template-columns:1fr}.about-photo{max-width:400px}}
 /* services */
-.svc-list{margin-top:44px;border-top:1px solid #ffffff26}
-.svc{display:grid;grid-template-columns:70px 1fr auto;gap:22px;align-items:center;padding:38px 10px;border-bottom:1px solid #ffffff26;transition:background .3s,padding-left .3s;text-decoration:none;color:inherit}
-.svc:hover{background:#ffffff08;padding-left:26px}
-.svc .no{font-family:'Space Grotesk',monospace;color:var(--accent2);font-weight:700}
-.svc h3{font-family:Syne,'Hind Siliguri',sans-serif;font-size:clamp(28px,4.6vw,54px);font-weight:800;line-height:1.08}
-.svc p{color:var(--muted-d);margin-top:8px;max-width:560px;font-size:17px}
+.svc-list{margin-top:46px;border-top:1px solid #ffffff26}
+.svc{display:grid;grid-template-columns:70px 1fr auto;gap:22px;align-items:center;padding:38px 12px;border-bottom:1px solid #ffffff26;transition:background .3s,padding-left .3s;text-decoration:none;color:inherit}
+.svc:hover{background:#ffffff08;padding-left:28px}
+.svc .no{font-family:'Space Grotesk',monospace;color:var(--accent2);font-weight:700;font-size:18px}
+.svc h3{font-family:Syne,'Hind Siliguri',sans-serif;font-size:clamp(27px,4.4vw,52px);font-weight:800;line-height:1.1}
+.svc p{color:var(--muted-d);margin-top:8px;max-width:580px;font-size:17px}
 .svc .price{text-align:right;white-space:nowrap}
 .svc .price small{display:block;color:var(--muted-d);font-weight:600}
 .svc .price b{font-family:Syne,sans-serif;font-size:clamp(26px,3.4vw,42px);color:var(--accent2)}
-.svc .arrow{font-size:30px;color:var(--accent2)}
+.svc .arrow{font-size:28px;color:var(--accent2);display:inline-block;transition:transform .3s}
+.svc:hover .arrow{transform:translate(4px,-4px)}
 @media(max-width:700px){.svc{grid-template-columns:1fr auto}.svc .no{display:none}}
-/* work fan */
-#work{background:linear-gradient(var(--cream),var(--cream2))}
-.fan-zone{position:relative;height:610px;overflow:hidden;margin-top:20px;touch-action:pan-y;cursor:grab}
-.fan-zone:active{cursor:grabbing}
-.fan-card{position:absolute;left:50%;bottom:175px;width:250px;height:340px;margin-left:-125px;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 26px 55px #17130e30;transform-origin:50% 115%;text-decoration:none;color:var(--ink);will-change:transform}
-.fan-card img{height:62%;width:100%;object-fit:cover}
-.fan-card .fc-body{padding:16px 18px}
-.fan-card h3{font-family:Syne,'Hind Siliguri',sans-serif;font-size:20px;line-height:1.2}
-.fan-card p{color:var(--muted);font-size:14.5px;margin-top:4px}
-.fan-card .open{color:var(--accent);font-weight:700;font-size:14.5px;margin-top:8px;display:block}
-.fan-dial{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:74px;height:74px;border-radius:50%;background:var(--ink);color:var(--cream);display:grid;place-items:center;font-family:Syne,sans-serif;font-weight:800;letter-spacing:.1em;box-shadow:0 14px 34px #17130e40;z-index:5}
-.fan-hint{text-align:center;color:var(--muted);font-weight:600;margin-top:6px}
-@media(max-width:700px){.fan-zone{height:520px}.fan-card{width:205px;height:300px;margin-left:-102px}}
+/* work: 3D ring carousel */
+#work{background:linear-gradient(var(--cream),var(--cream2));overflow:hidden}
+.ring-zone{position:relative;height:520px;margin-top:26px;perspective:1500px;touch-action:pan-y;cursor:grab}
+.ring-zone:active{cursor:grabbing}
+.ring{position:absolute;left:50%;top:46%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+.ring-card{position:absolute;left:-130px;top:-175px;width:260px;height:350px;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 30px 60px #17130e33;text-decoration:none;color:var(--ink);backface-visibility:hidden}
+.ring-card img{height:60%;width:100%;object-fit:cover}
+.ring-card .rc-body{padding:16px 20px}
+.ring-card h3{font-family:Syne,'Hind Siliguri',sans-serif;font-size:21px;line-height:1.2}
+.ring-card p{color:var(--muted);font-size:15px;margin-top:4px}
+.ring-card .open{color:var(--accent);font-weight:700;font-size:15px;margin-top:9px;display:block}
+.ring-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:4px}
+.ring-btn{width:54px;height:54px;border-radius:50%;border:2px solid var(--ink);background:#fff8;font-size:22px;cursor:pointer;font-weight:700;transition:background .2s,color .2s}
+.ring-btn:hover{background:var(--ink);color:var(--cream)}
+.ring-hint{color:var(--muted);font-weight:600}
+.demo-links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
+.demo-links a{text-decoration:none;font-weight:700;border:1.5px solid var(--line);background:#fff8;border-radius:999px;padding:9px 20px;transition:background .2s,color .2s}
+.demo-links a:hover{background:var(--ink);color:var(--cream)}
+@media(max-width:700px){.ring-zone{height:470px}.ring-card{left:-105px;top:-150px;width:210px;height:300px}}
 /* process */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:46px}
-.step{background:var(--dark2);border:1px solid #ffffff1c;border-radius:22px;padding:28px 24px}
-.step .n{font-family:Syne,sans-serif;font-size:44px;font-weight:800;color:transparent;-webkit-text-stroke:1.6px var(--accent2)}
-.step h3{font-size:21px;margin:12px 0 8px}.step p{color:var(--muted-d);font-size:15.5px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:48px}
+.step{background:var(--dark2);border:1px solid #ffffff1c;border-radius:24px;padding:30px 25px;transition:transform .3s,border-color .3s}
+.step:hover{transform:translateY(-8px);border-color:var(--accent2)}
+.step .n{font-family:Syne,sans-serif;font-size:46px;font-weight:800;color:transparent;-webkit-text-stroke:1.6px var(--accent2)}
+.step h3{font-size:21px;margin:12px 0 8px}
+.step p{color:var(--muted-d);font-size:15.5px}
 @media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
 @media(max-width:540px){.steps{grid-template-columns:1fr}}
-/* story */
-.story-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:start;margin-top:20px}
-@media(max-width:900px){.story-grid{grid-template-columns:1fr}}
-.timeline{border-left:2px solid #ffffff2a;margin-left:8px}
-.tl{position:relative;padding:0 0 34px 36px}
-.tl::before{content:"";position:absolute;left:-9px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--accent);border:3px solid var(--dark)}
-.tl small{font-family:'Space Grotesk',monospace;color:var(--accent2);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12.5px}
-.tl h3{font-size:23px;margin:5px 0 6px}.tl p{color:var(--muted-d);max-width:520px}
-.story-photos{display:grid;gap:18px}
-.story-photos img{border-radius:22px;width:100%;object-fit:cover}
-.story-photos .river{aspect-ratio:4/3}.story-photos .formal{aspect-ratio:4/4.4;object-position:top}
-.id-wrap{perspective:1000px;margin-top:8px}
-.id-card{position:relative;background:linear-gradient(150deg,#262019,#17130e);border:1px solid #ffffff2e;border-radius:24px;padding:26px;transform-style:preserve-3d;transition:transform .25s ease-out;overflow:hidden}
-.id-card::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffffff26 48%,transparent 62%);transform:translateX(-120%);transition:transform .8s;pointer-events:none}
-.id-card:hover::after{transform:translateX(120%)}
-.id-top{display:flex;justify-content:space-between;align-items:center;font-family:'Space Grotesk',monospace;font-size:12px;letter-spacing:.22em;color:var(--muted-d)}
-.id-top b{color:var(--accent2)}
-.id-main{display:flex;gap:20px;align-items:center;margin-top:20px}
-.id-main img{width:118px;height:148px;object-fit:cover;border-radius:14px;filter:grayscale(1) contrast(1.1)}
-.id-main h3{font-family:Syne,sans-serif;font-size:27px;line-height:1.1}
-.id-main p{color:var(--muted-d);font-size:14.5px;margin-top:5px}
-.id-rows{margin-top:20px;border-top:1px dashed #ffffff33;padding-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:14.5px}
-.id-rows small{display:block;color:var(--muted-d);font-family:'Space Grotesk',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
-.chip{width:44px;height:32px;border-radius:7px;background:linear-gradient(145deg,#f2c94c,#c9962e);margin-top:18px}
+/* id card */
+.id-wrap{perspective:1100px;margin-top:56px;display:flex;justify-content:center}
+.id-card{width:min(520px,92vw);background:linear-gradient(135deg,#221d16,#12100d 60%);border:1px solid #ffffff2a;border-radius:28px;padding:30px;color:var(--cream);box-shadow:0 40px 80px #00000055;transform-style:preserve-3d;will-change:transform;position:relative;overflow:hidden}
+.id-card::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,#ffffff14 48%,transparent 64%);pointer-events:none}
+.id-top{display:flex;gap:20px;align-items:center}
+.id-top img{width:104px;height:104px;border-radius:20px;object-fit:cover;border:3px solid var(--accent)}
+.id-top h3{font-family:Syne,sans-serif;font-size:30px;line-height:1.08}
+.id-top p{color:var(--muted-d);font-weight:600;margin-top:5px}
+.id-rows{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px;border-top:1px solid #ffffff22;padding-top:20px}
+.id-rows small{color:var(--muted-d);font-weight:700;display:block}
+.id-rows span{font-weight:700;font-size:17px}
 /* toolkit */
-.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-top:44px}
-.tool{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:24px 20px;font-weight:700;font-size:18px;transition:transform .2s,border-color .2s}
-.tool:hover{transform:translateY(-5px);border-color:var(--accent)}
-.tool span{display:block;font-size:30px;margin-bottom:10px}
-.tool small{display:block;color:var(--muted);font-weight:500;font-size:14px;margin-top:3px}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px}
+.tool{background:#fff8;border:1.5px solid var(--line);border-radius:24px;padding:28px 26px;font-family:Syne,'Hind Siliguri',sans-serif;font-weight:700;font-size:20px;transition:transform .3s,box-shadow .3s}
+.tool:hover{transform:translateY(-7px) rotate(-.6deg);box-shadow:0 24px 44px #17130e1f}
+.tool span{font-size:34px;display:block;margin-bottom:12px}
+.tool small{display:block;font-family:'Hind Siliguri',sans-serif;color:var(--muted);font-weight:600;font-size:15.5px;margin-top:5px}
+@media(max-width:900px){.tools{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.tools{grid-template-columns:1fr}}
 /* faq */
-.faq{max-width:820px;margin-top:40px}
-details{border-bottom:1.5px solid var(--line);padding:6px 0}
-summary{cursor:pointer;font-weight:700;font-size:20px;padding:16px 4px;list-style:none;display:flex;justify-content:space-between;gap:16px}
-summary::after{content:"+";color:var(--accent);font-family:Syne,sans-serif}
-details[open] summary::after{content:"–"}
-details p{color:var(--muted);padding:0 4px 20px;max-width:700px}
+.faq{margin-top:40px;display:grid;gap:14px;max-width:840px}
+.faq details{background:#fff8;border:1.5px solid var(--line);border-radius:20px;padding:6px 26px}
+.faq summary{cursor:pointer;font-weight:700;font-size:19px;padding:16px 0;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";float:right;color:var(--accent);font-size:26px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--muted);padding-bottom:20px;font-size:16.5px}
 /* contact */
-#contact{background:var(--dark);color:var(--cream);overflow:hidden}
-.contact-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;margin-top:26px;align-items:start}
-@media(max-width:900px){.contact-grid{grid-template-columns:1fr}}
-.contact-photo{border-radius:26px;aspect-ratio:4/4.6;object-fit:cover;object-position:top;width:100%}
-.contact-btns{display:flex;flex-wrap:wrap;gap:13px;margin:28px 0}
-.big-cta{font-family:Syne,'Hind Siliguri',sans-serif;font-size:clamp(38px,6vw,72px);font-weight:800;line-height:1.1}
+#contact{background:radial-gradient(900px 560px at 88% 0%,#3a241c 0%,transparent 55%),var(--dark);color:var(--cream)}
+.big-cta{font-family:Syne,'Hind Siliguri',sans-serif;font-size:clamp(38px,6.4vw,78px);line-height:1.12;font-weight:800;margin:18px 0 40px}
 .big-cta span{color:var(--accent2)}
-form.contact{background:var(--dark2);border:1px solid #ffffff22;border-radius:24px;padding:28px;margin-top:8px}
-form.contact label{display:block;font-weight:600;margin:14px 0 6px}
-form.contact input,form.contact textarea,form.contact select{width:100%;background:#12100d;border:1.5px solid #ffffff2c;border-radius:13px;padding:13px 16px;color:var(--cream);font-family:inherit;font-size:16px;outline:none}
-form.contact input:focus,form.contact textarea:focus,form.contact select:focus{border-color:var(--accent2)}
-#formMsg{margin-top:14px;color:var(--muted-d);font-size:15px;min-height:22px}
-.direct{margin-top:26px;display:grid;gap:10px;font-size:17px}
-.direct a{color:var(--accent2);font-weight:700;text-decoration:none;word-break:break-all}
-footer{background:var(--dark);color:var(--muted-d);border-top:1px solid #ffffff1c;padding:36px 0 44px}
-.foot-in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:4vw;align-items:start}
+.contact-photo{border-radius:26px;border:5px solid #ffffff26;width:100%;aspect-ratio:4/4.4;object-fit:cover;object-position:center 12%}
+.direct{margin-top:24px;display:grid;gap:10px;font-size:17.5px;font-weight:600}
+.direct a{color:var(--accent2);text-decoration:none}
+.contact-btns{display:flex;gap:13px;flex-wrap:wrap;margin:16px 0 8px}
+form.contact{margin-top:30px;background:#ffffff0a;border:1px solid #ffffff22;border-radius:26px;padding:28px}
+form.contact label{display:block;font-weight:700;margin:16px 0 7px}
+form.contact input,form.contact select,form.contact textarea{width:100%;border:1.5px solid #ffffff30;background:#12100d;color:var(--cream);border-radius:14px;padding:13px 16px;font-family:inherit;font-size:16.5px}
+form.contact input:focus,form.contact select:focus,form.contact textarea:focus{outline:2px solid var(--accent2);border-color:transparent}
+#formMsg{margin-top:14px;font-weight:700;color:#8fe3a8}
+@media(max-width:900px){.contact-grid{grid-template-columns:1fr}.contact-photo{max-width:380px}}
+footer{background:var(--dark);color:var(--muted-d);border-top:1px solid #ffffff1c;padding:36px 0}
+.foot-in{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
 footer .logo{color:var(--cream)}
-.reveal{opacity:0;transform:translateY(34px)}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){
+ .marquee-track,.chip,.ring-badge,.eyebrow::before{animation:none}
+ html{scroll-behavior:auto}
+}
 </style>
 </head>
 <body>
 
-<header id="header"><div class="wrap head-in">
-<a class="logo" href="#hero">JALIL<b>.</b>AHMED</a>
-<nav class="main" id="mainNav"><span id="navPill"></span>
-<a href="#hero" class="active" data-bn="হোম" data-en="Home">হোম</a>
-<a href="#services" data-bn="সার্ভিস" data-en="Services">সার্ভিস</a>
-<a href="#work" data-bn="কাজ" data-en="Work">কাজ</a>
-<a href="#story" data-bn="গল্প" data-en="Story">গল্প</a>
-<a href="#contact" data-bn="যোগাযোগ" data-en="Contact">যোগাযোগ</a>
-</nav>
-<div class="head-right">
-<div class="lang"><button id="langBn" class="on">বাং</button><button id="langEn">EN</button></div>
-<a class="btn red head-cta" href="#contact" data-bn="প্রজেক্ট শুরু করুন" data-en="Start a project">প্রজেক্ট শুরু করুন</a>
-</div></div></header>
+<header id="header">
+  <div class="wrap head-in">
+    <a class="logo" href="#hero">JALIL<b>.</b>AHMED</a>
+    <nav class="main" id="mainNav"><span id="navPill"></span>
+      <a href="#hero" class="active" data-bn="হোম" data-en="Home">হোম</a>
+      <a href="#about" data-bn="আমার সম্পর্কে" data-en="About">আমার সম্পর্কে</a>
+      <a href="#services" data-bn="সার্ভিস" data-en="Services">সার্ভিস</a>
+      <a href="#work" data-bn="আমার কাজ" data-en="My Work">আমার কাজ</a>
+      <a href="#contact" data-bn="যোগাযোগ" data-en="Contact">যোগাযোগ</a>
+    </nav>
+    <div class="head-right">
+      <div class="lang"><button id="langBn" class="on">বাং</button><button id="langEn">EN</button></div>
+      <a class="btn red head-cta" href="#contact" data-bn="প্রজেক্ট শুরু করুন" data-en="Start a project">প্রজেক্ট শুরু করুন</a>
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#hero" class="active" data-bn="🏠 হোম" data-en="🏠 Home">🏠 হোম</a>
+    <a href="#about" data-bn="👤 আমার সম্পর্কে" data-en="👤 About me">👤 আমার সম্পর্কে</a>
+    <a href="#services" data-bn="🧩 সার্ভিস" data-en="🧩 Services">🧩 সার্ভিস</a>
+    <a href="#work" data-bn="💼 আমার কাজ (লাইভ ডেমো)" data-en="💼 My work (live demos)">💼 আমার কাজ (লাইভ ডেমো)</a>
+    <a href="#contact" data-bn="💬 যোগাযোগ" data-en="💬 Contact">💬 যোগাযোগ</a>
+  </div>
+</header>
 
-<!-- HERO -->
-<div id="hero"><div class="hero-stage" id="heroStage">
-<canvas id="particles"></canvas>
-<div class="hero-name" aria-hidden="true"><span class="bar"></span>JALIL<span class="outline">AHMED</span></div>
-<div class="hero-portrait" id="heroPortrait">
-<img src="assets/pose-side.png" alt="Jalil Ahmed">
-<img src="assets/pose-front.png" alt="Jalil Ahmed, arms crossed">
-<img src="assets/pose-glasses.png" alt="Jalil Ahmed adjusting sunglasses">
+<!-- ===== HERO (one screen) ===== -->
+<div id="hero">
+  <canvas id="gl"></canvas>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow" data-bn="ফ্রিল্যান্স ডেভেলপার · চট্টগ্রাম" data-en="Freelance Developer · Chattogram">ফ্রিল্যান্স ডেভেলপার · চট্টগ্রাম</p>
+      <div class="hero-name" id="heroName"><span class="bar"></span>JALIL<span class="outline">AHMED</span></div>
+      <p class="greet" data-bn="আসসালামু আলাইকুম, আমি জলিল আহমেদ।" data-en="Assalamu alaikum, I am Jalil Ahmed.">আসসালামু আলাইকুম, আমি জলিল আহমেদ।</p>
+      <h1 data-bn="আপনার ব্যবসার জন্য <span>কাজের</span> সফটওয়্যার বানাই।" data-en="I build software that <span>works</span> for your business.">আপনার ব্যবসার জন্য <span>কাজের</span> সফটওয়্যার বানাই।</h1>
+      <p class="hero-sub" data-bn="Chrome Extension, QR মেনু ওয়েবসাইট আর AI চ্যাটবট — কথা নয়, এই সাইটেই লাইভ ডেমো চালিয়ে নিজে দেখুন।" data-en="Chrome extensions, QR menu websites and AI chatbots — don't take my word for it, run the live demos right here.">Chrome Extension, QR মেনু ওয়েবসাইট আর AI চ্যাটবট — কথা নয়, এই সাইটেই লাইভ ডেমো চালিয়ে নিজে দেখুন।</p>
+      <div class="hero-ctas">
+        <a class="btn red" href="#work" data-bn="কাজগুলো দেখুন ↗" data-en="See my work ↗">কাজগুলো দেখুন ↗</a>
+        <a class="btn" href="#contact" data-bn="প্রজেক্ট শুরু করুন" data-en="Start a project">প্রজেক্ট শুরু করুন</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b><span class="count" data-to="5">0</span><i>+</i></b><small data-bn="লাইভ ডেমো" data-en="Live demos">লাইভ ডেমো</small></div>
+        <div class="stat"><b><span class="count" data-to="3">0</span></b><small data-bn="মূল সার্ভিস" data-en="Core services">মূল সার্ভিস</small></div>
+        <div class="stat"><b>CTG</b><small data-bn="চট্টগ্রাম, বাংলাদেশ" data-en="Chattogram, Bangladesh">চট্টগ্রাম, বাংলাদেশ</small></div>
+        <div class="stat"><b>⚡</b><small data-bn="দ্রুত উত্তর" data-en="Fast reply">দ্রুত উত্তর</small></div>
+      </div>
+    </div>
+    <div class="hero-visual" id="heroVisual">
+      <svg class="ring-badge" viewBox="0 0 120 120" aria-hidden="true">
+        <defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+        <circle class="core" cx="60" cy="60" r="17"/>
+        <text><textPath href="#circ">LIVE DEMOS • REAL WORK • LIVE DEMOS • </textPath></text>
+      </svg>
+      <div class="photo-card" id="photoCard">
+        <img src="assets/hero-photo.jpg" alt="Jalil Ahmed">
+        <div class="shine" id="photoShine"></div>
+        <div class="photo-name"><b>Jalil Ahmed</b><small data-bn="Extension · QR Menu · AI Chatbot" data-en="Extension · QR Menu · AI Chatbot">Extension · QR Menu · AI Chatbot</small></div>
+      </div>
+      <div class="chip c1">🧩 Chrome <i>Extension</i></div>
+      <div class="chip c2">📱 QR <i>Menu</i></div>
+      <div class="chip c3">🤖 AI <i>Chatbot</i></div>
+    </div>
+  </div>
 </div>
-<div class="hero-copy">
-<div class="hero-panel on">
-<p class="eyebrow" data-bn="ফ্রিল্যান্স ডেভেলপার · চট্টগ্রাম" data-en="Freelance Developer · Chattogram">ফ্রিল্যান্স ডেভেলপার · চট্টগ্রাম</p>
-<p class="greet" style="margin-top:14px" data-bn="আসসালামু আলাইকুম, আমি জলিল আহমেদ।" data-en="Assalamu alaikum, I am Jalil Ahmed.">আসসালামু আলাইকুম, আমি জলিল আহমেদ।</p>
-<h1 data-bn="আপনার ব্যবসার জন্য <span>কাজের</span> সফটওয়্যার বানাই।" data-en="I build software that <span>works</span> for your business.">আপনার ব্যবসার জন্য <span>কাজের</span> সফটওয়্যার বানাই।</h1>
-<p data-bn="Chrome Extension, QR মেনু ওয়েবসাইট আর AI চ্যাটবট — কথা নয়, নিচে লাইভ ডেমো চালিয়ে নিজেই দেখুন।" data-en="Chrome extensions, QR menu websites and AI chatbots — don't take my word for it, try the live demos below.">Chrome Extension, QR মেনু ওয়েবসাইট আর AI চ্যাটবট — কথা নয়, নিচে লাইভ ডেমো চালিয়ে নিজেই দেখুন।</p>
-<div class="hero-ctas">
-<a class="btn red" href="#work" data-bn="কাজগুলো দেখুন ↗" data-en="See selected work ↗">কাজগুলো দেখুন ↗</a>
-<a class="btn" href="#contact" data-bn="প্রজেক্ট শুরু করুন" data-en="Start a project">প্রজেক্ট শুরু করুন</a>
-</div>
-<div class="hero-stats">
-<div class="stat"><b><span class="count" data-to="5">0</span><i>+</i></b><small data-bn="লাইভ ডেমো" data-en="Live demos">লাইভ ডেমো</small></div>
-<div class="stat"><b><span class="count" data-to="3">0</span></b><small data-bn="মূল সার্ভিস" data-en="Core services">মূল সার্ভিস</small></div>
-<div class="stat"><b>CTG</b><small data-bn="চট্টগ্রাম, বাংলাদেশ" data-en="Chattogram, Bangladesh">চট্টগ্রাম, বাংলাদেশ</small></div>
-<div class="stat"><b>⚡</b><small data-bn="দ্রুত উত্তর" data-en="Fast reply">দ্রুত উত্তর</small></div>
-</div>
-</div>
-<div class="hero-panel">
-<p class="eyebrow" data-bn="প্রমাণ, প্রতিশ্রুতি নয়" data-en="Proof, not promises">প্রমাণ, প্রতিশ্রুতি নয়</p>
-<h1 data-bn="প্রতিটা ডেমো <span>লাইভ</span> — চাপ দিলেই চলবে।" data-en="Every demo is <span>live</span> — tap and it runs.">প্রতিটা ডেমো <span>লাইভ</span> — চাপ দিলেই চলবে।</h1>
-<p data-bn="স্ক্রিনশট দিয়ে ভোলাই না। এক্সটেনশন, QR মেনু, চ্যাটবট, ড্যাশবোর্ড — সব এই সাইটেই চালিয়ে দেখতে পারবেন।" data-en="No screenshot tricks. Extension, QR menu, chatbot, dashboard — run them all right here on this site.">স্ক্রিনশট দিয়ে ভোলাই না। এক্সটেনশন, QR মেনু, চ্যাটবট, ড্যাশবোর্ড — সব এই সাইটেই চালিয়ে দেখতে পারবেন।</p>
-</div>
-<div class="hero-panel">
-<p class="eyebrow" data-bn="এবার আপনার পালা" data-en="Your move">এবার আপনার পালা</p>
-<h1 data-bn="আইডিয়া থাকলেই হবে, <span>বানানো</span> আমার কাজ।" data-en="You bring the idea, <span>I build</span> it.">আইডিয়া থাকলেই হবে, <span>বানানো</span> আমার কাজ।</h1>
-<p data-bn="ছোট কাজ হোক বা বড় — আগে কথা বলুন, দাম ও সময় পরিষ্কার করে তারপর শুরু।" data-en="Small job or big — we talk first, agree price and time clearly, then start.">ছোট কাজ হোক বা বড় — আগে কথা বলুন, দাম ও সময় পরিষ্কার করে তারপর শুরু।</p>
-<div class="hero-ctas"><a class="btn red" href="#services" data-bn="সার্ভিস দেখুন ↓" data-en="See services ↓">সার্ভিস দেখুন ↓</a></div>
-</div>
-</div>
-<div class="scroll-hint">Scroll</div>
-</div></div>
 
-<!-- SERVICES -->
-<section id="services" class="dark"><div class="wrap">
-<p class="eyebrow reveal" data-bn="যা বানাতে পারি" data-en="What I build">যা বানাতে পারি</p>
-<h2 class="title reveal"><span class="ghost" data-text="SERVICES">SERVICES</span></h2>
-<p class="lead reveal" data-bn="তিনটা সার্ভিসেই মনোযোগ — যাতে প্রতিটা কাজ হয় নিখুঁত। সবগুলোর লাইভ ডেমো নিচে আছে।" data-en="Focus on three services — so every job is done properly. Live demos of all three are below.">তিনটা সার্ভিসেই মনোযোগ — যাতে প্রতিটা কাজ হয় নিখুঁত। সবগুলোর লাইভ ডেমো নিচে আছে।</p>
-<div class="svc-list">
-<a class="svc reveal" href="demos/extension.html"><span class="no">01</span>
-<div><h3>Chrome Extension</h3><p data-bn="অটোমেশন, ডেটা তোলা, ফর্ম পূরণ — আপনার ব্রাউজারের কাজ সহজ করার কাস্টম এক্সটেনশন।" data-en="Automation, data extraction, form filling — custom extensions that make browser work effortless.">অটোমেশন, ডেটা তোলা, ফর্ম পূরণ — আপনার ব্রাউজারের কাজ সহজ করার কাস্টম এক্সটেনশন।</p></div>
-<div class="price"><small data-bn="শুরু" data-en="from">শুরু</small><b>$30</b><span class="arrow">↗</span></div></a>
-<a class="svc reveal" href="demos/qr-menu.html"><span class="no">02</span>
-<div><h3 data-bn="QR মেনু / ওয়েবসাইট" data-en="QR Menu / Website">QR মেনু / ওয়েবসাইট</h3><p data-bn="রেস্টুরেন্টের QR মেনু থেকে ব্যবসার ওয়েবসাইট — মোবাইলে ঝটপট খোলে, দেখতে প্রিমিয়াম।" data-en="From restaurant QR menus to business websites — fast on mobile, premium to look at.">রেস্টুরেন্টের QR মেনু থেকে ব্যবসার ওয়েবসাইট — মোবাইলে ঝটপট খোলে, দেখতে প্রিমিয়াম।</p></div>
-<div class="price"><small data-bn="শুরু" data-en="from">শুরু</small><b>$25</b><span class="arrow">↗</span></div></a>
-<a class="svc reveal" href="demos/chatbot.html"><span class="no">03</span>
-<div><h3>AI Chatbot</h3><p data-bn="বাংলা-ইংরেজি বোঝে এমন চ্যাটবট — গ্রাহকের প্রশ্নের উত্তর দেবে দিনরাত, আপনি ঘুমালেও।" data-en="A chatbot that understands Bangla and English — answering customers day and night, even while you sleep.">বাংলা-ইংরেজি বোঝে এমন চ্যাটবট — গ্রাহকের প্রশ্নের উত্তর দেবে দিনরাত, আপনি ঘুমালেও।</p></div>
-<div class="price"><small data-bn="শুরু" data-en="from">শুরু</small><b>$80</b><span class="arrow">↗</span></div></a>
-</div></div></section>
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
 
-<!-- WORK -->
-<section id="work"><div class="wrap">
-<p class="eyebrow reveal" data-bn="নির্বাচিত কাজ" data-en="Selected work">নির্বাচিত কাজ</p>
-<h2 class="title reveal"><span class="ghost" data-text="LIVE DEMOS">LIVE DEMOS</span></h2>
-<p class="lead reveal" data-bn="কার্ডগুলো টেনে ঘোরান, পছন্দেরটায় চাপ দিলেই লাইভ ডেমো খুলবে।" data-en="Drag to spin the cards, tap one and the live demo opens.">কার্ডগুলো টেনে ঘোরান, পছন্দেরটায় চাপ দিলেই লাইভ ডেমো খুলবে।</p>
-<div class="fan-zone" id="fanZone">
-<a class="fan-card" href="demos/qr-menu.html"><img src="assets/qrmenu-sample.jpg" alt="QR menu demo"><div class="fc-body"><h3 data-bn="QR মেনু" data-en="QR Menu">QR মেনু</h3><p data-bn="রেস্টুরেন্টের ডিজিটাল মেনু" data-en="Digital restaurant menu">রেস্টুরেন্টের ডিজিটাল মেনু</p><span class="open" data-bn="লাইভ ডেমো ↗" data-en="Live demo ↗">লাইভ ডেমো ↗</span></div></a>
-<a class="fan-card" href="demos/extension.html"><img src="assets/extension-cover.jpg" alt="Chrome extension demo"><div class="fc-body"><h3>Chrome Extension</h3><p>Page Notes — <span data-bn="পেজে নোট রাখুন" data-en="notes on any page">পেজে নোট রাখুন</span></p><span class="open" data-bn="লাইভ ডেমো ↗" data-en="Live demo ↗">লাইভ ডেমো ↗</span></div></a>
-<a class="fan-card" href="#story"><img src="assets/id-bw.jpg" alt="Jalil Ahmed"><div class="fc-body"><h3>Jalil Ahmed</h3><p data-bn="এই আমিই — গল্পটা পড়ুন" data-en="That's me — read the story">এই আমিই — গল্পটা পড়ুন</p><span class="open" data-bn="আমার পথচলা ↓" data-en="My story ↓">আমার পথচলা ↓</span></div></a>
-<a class="fan-card" href="demos/chatbot.html"><img src="assets/chatbot-sample.jpg" alt="AI chatbot demo"><div class="fc-body"><h3>AI Chatbot</h3><p data-bn="বাংলা বোঝে, উত্তর দেয়" data-en="Understands Bangla, replies fast">বাংলা বোঝে, উত্তর দেয়</p><span class="open" data-bn="লাইভ ডেমো ↗" data-en="Live demo ↗">লাইভ ডেমো ↗</span></div></a>
-<a class="fan-card" href="demos/dashboard.html"><img src="assets/dashboard-cover.jpg" alt="Dashboard demo"><div class="fc-body"><h3>Dashboard</h3><p data-bn="বিক্রি ও স্টকের হিসাব এক পর্দায়" data-en="Sales & stock on one screen">বিক্রি ও স্টকের হিসাব এক পর্দায়</p><span class="open" data-bn="লাইভ ডেমো ↗" data-en="Live demo ↗">লাইভ ডেমো ↗</span></div></a>
-<a class="fan-card" href="demos/landing.html"><img src="assets/landing-cover.jpg" alt="Landing page demo"><div class="fc-body"><h3 data-bn="ল্যান্ডিং পেজ" data-en="Landing Page">ল্যান্ডিং পেজ</h3><p data-bn="ব্যবসার জন্য বিক্রয় পৃষ্ঠা" data-en="A sales page for your business">ব্যবসার জন্য বিক্রয় পৃষ্ঠা</p><span class="open" data-bn="লাইভ ডেমো ↗" data-en="Live demo ↗">লাইভ ডেমো ↗</span></div></a>
-<div class="fan-dial">ME</div>
-</div>
-<p class="fan-hint" data-bn="← টেনে ঘোরান →" data-en="← drag to spin →">← টেনে ঘোরান →</p>
+<!-- ===== ABOUT ===== -->
+<section id="about"><div class="wrap">
+  <span class="sec-tag">01</span>
+  <p class="eyebrow reveal" data-bn="আমার সম্পর্কে" data-en="About me">আমার সম্পর্কে</p>
+  <h2 class="title reveal" data-bn="আমি জলিল, <span class='red'>কাজ দিয়ে</span> পরিচয়" data-en="I'm Jalil — <span class='red'>known by</span> my work">আমি জলিল, <span class="red">কাজ দিয়ে</span> পরিচয়</h2>
+  <div class="about-grid">
+    <div>
+      <div class="about-photo reveal"><img src="assets/about-photo.jpg" alt="Jalil Ahmed"></div>
+      <div class="about-facts">
+        <div class="fact reveal"><small data-bn="অবস্থান" data-en="Location">অবস্থান</small><b data-bn="চট্টগ্রাম, বাংলাদেশ" data-en="Chattogram, Bangladesh">চট্টগ্রাম, বাংলাদেশ</b></div>
+        <div class="fact reveal"><small data-bn="ভাষা" data-en="Languages">ভাষা</small><b data-bn="বাংলা · English" data-en="Bangla · English">বাংলা · English</b></div>
+        <div class="fact reveal"><small data-bn="কাজ" data-en="What I do">কাজ</small><b>Extension · QR · Chatbot</b></div>
+        <div class="fact reveal"><small data-bn="উত্তর" data-en="Reply">উত্তর</small><b data-bn="দ্রুত, WhatsApp-এ" data-en="Fast, on WhatsApp">দ্রুত, WhatsApp-এ</b></div>
+      </div>
+    </div>
+    <div>
+      <p class="lead reveal" data-bn="আমি চট্টগ্রাম থেকে ফ্রিল্যান্স ডেভেলপার। নিজের YouTube চ্যানেল চালাই, নিজের প্রয়োজনে Chrome Extension বানিয়েছি — এখন সেই অভিজ্ঞতাই আপনার ব্যবসার কাজে লাগাই। স্ক্রিনশট দিয়ে ভোলাই না: এই সাইটের প্রতিটা ডেমো লাইভ, চাপ দিলেই চলবে।" data-en="I am a freelance developer from Chattogram. I run my own YouTube channels and built a Chrome extension for a real need of my own — now I put that experience to work for your business. No screenshot tricks: every demo on this site is live, tap and it runs.">আমি চট্টগ্রাম থেকে ফ্রিল্যান্স ডেভেলপার। নিজের YouTube চ্যানেল চালাই, নিজের প্রয়োজনে Chrome Extension বানিয়েছি — এখন সেই অভিজ্ঞতাই আপনার ব্যবসার কাজে লাগাই। স্ক্রিনশট দিয়ে ভোলাই না: এই সাইটের প্রতিটা ডেমো লাইভ, চাপ দিলেই চলবে।</p>
+      <div class="timeline">
+        <div class="tl reveal"><small data-bn="কনটেন্ট ক্রিয়েটর" data-en="Content creator">কনটেন্ট ক্রিয়েটর</small>
+          <h3>Funny Video BD &amp; BloomKids</h3>
+          <p data-bn="নিজের YouTube চ্যানেল Funny Video BD চালাই, স্ত্রীর BloomKids চ্যানেলও পরিচালনা করি — প্রতিদিন ভিডিও বানানো, যাচাই আর প্রকাশের পুরো ব্যবস্থা নিজের হাতে। দর্শক কী চায়, সেটা সংখ্যা দেখে বুঝতে শিখেছি।" data-en="I run my YouTube channel Funny Video BD and manage my wife's BloomKids channel — daily production, verification and publishing, all hands-on. I learned to read what audiences want from real numbers.">নিজের YouTube চ্যানেল Funny Video BD চালাই, স্ত্রীর BloomKids চ্যানেলও পরিচালনা করি — প্রতিদিন ভিডিও বানানো, যাচাই আর প্রকাশের পুরো ব্যবস্থা নিজের হাতে। দর্শক কী চায়, সেটা সংখ্যা দেখে বুঝতে শিখেছি।</p></div>
+        <div class="tl reveal"><small data-bn="নিজের প্রয়োজনে বানানো" data-en="Built for a real need">নিজের প্রয়োজনে বানানো</small>
+          <h3 data-bn="IVAC স্লট বুকিং Extension" data-en="IVAC Slot Booking Extension">IVAC স্লট বুকিং Extension</h3>
+          <p data-bn="ভিসা অ্যাপয়েন্টমেন্টের স্লট ধরার কঠিন কাজটা সহজ করতে নিজে Chrome Extension বানিয়েছি — বারবার পরীক্ষা করে, ভুল শুধরে, আসল কাজে ব্যবহার করে। সফটওয়্যার আমার কাছে শখ নয়, প্রয়োজন মেটানোর হাতিয়ার।" data-en="To make catching visa appointment slots easier, I built my own Chrome extension — tested repeatedly, fixed through real use. Software for me is not a hobby; it is a tool that solves real problems.">ভিসা অ্যাপয়েন্টমেন্টের স্লট ধরার কঠিন কাজটা সহজ করতে নিজে Chrome Extension বানিয়েছি — বারবার পরীক্ষা করে, ভুল শুধরে, আসল কাজে ব্যবহার করে। সফটওয়্যার আমার কাছে শখ নয়, প্রয়োজন মেটানোর হাতিয়ার।</p></div>
+        <div class="tl reveal"><small data-bn="এখন" data-en="Now">এখন</small>
+          <h3 data-bn="ফ্রিল্যান্স সার্ভিস চালু" data-en="Freelance services launched">ফ্রিল্যান্স সার্ভিস চালু</h3>
+          <p data-bn="এখন সেই অভিজ্ঞতাই আপনার কাজে লাগাতে চাই — Fiverr-এ সার্ভিস চালু করেছি, আর এই ওয়েবসাইটে সব ডেমো খোলামেলা রেখেছি যাতে সিদ্ধান্ত নেওয়ার আগেই কাজ দেখে নিতে পারেন।" data-en="Now I offer that experience to you — services live on Fiverr, and every demo open on this site so you can judge the work before deciding.">এখন সেই অভিজ্ঞতাই আপনার কাজে লাগাতে চাই — Fiverr-এ সার্ভিস চালু করেছি, আর এই ওয়েবসাইটে সব ডেমো খোলামেলা রেখেছি যাতে সিদ্ধান্ত নেওয়ার আগেই কাজ দেখে নিতে পারেন।</p></div>
+      </div>
+    </div>
+  </div>
 </div></section>
 
-<!-- PROCESS -->
+<!-- ===== SERVICES ===== -->
+<section id="services" class="dark"><div class="wrap">
+  <span class="sec-tag">02</span>
+  <p class="eyebrow reveal" data-bn="সার্ভিস — যা বানাতে পারি" data-en="Services — what I build">সার্ভিস — যা বানাতে পারি</p>
+  <h2 class="title reveal" data-bn="তিনটা সার্ভিস, <span class='red'>মনোযোগ</span> পুরোটা" data-en="Three services, <span class='red'>full focus</span>">তিনটা সার্ভিস, <span class="red">মনোযোগ</span> পুরোটা</h2>
+  <p class="lead reveal" data-bn="তিনটা সার্ভিসেই মনোযোগ — যাতে প্রতিটা কাজ হয় নিখুঁত। সবগুলোর লাইভ ডেমো নিচের কাজের অংশে আছে।" data-en="Focus on three services — so every job is done properly. Live demos of all three are in the work section below.">তিনটা সার্ভিসেই মনোযোগ — যাতে প্রতিটা কাজ হয় নিখুঁত। সবগুলোর লাইভ ডেমো নিচের কাজের অংশে আছে।</p>
+  <div class="svc-list">
+    <a class="svc reveal" href="http://www.fiverr.com/s/BbwVNEb" target="_blank" rel="noopener">
+      <span class="no">/01</span>
+      <div><h3>Chrome Extension</h3><p data-bn="অটোমেশন, ডেটা তোলা, ফর্ম পূরণ — আপনার ব্রাউজারের কাজ সহজ করার কাস্টম এক্সটেনশন।" data-en="Automation, data extraction, form filling — custom extensions that make browser work effortless.">অটোমেশন, ডেটা তোলা, ফর্ম পূরণ — আপনার ব্রাউজারের কাজ সহজ করার কাস্টম এক্সটেনশন।</p></div>
+      <div class="price"><small data-bn="শুরু" data-en="from">শুরু</small><b>$30</b> <span class="arrow">↗</span></div></a>
+    <a class="svc reveal" href="http://www.fiverr.com/s/d0Ny1w2" target="_blank" rel="noopener">
+      <span class="no">/02</span>
+      <div><h3 data-bn="QR মেনু / ওয়েবসাইট" data-en="QR Menu / Website">QR মেনু / ওয়েবসাইট</h3><p data-bn="রেস্টুরেন্টের QR মেনু থেকে ব্যবসার ওয়েবসাইট — মোবাইলে ঝটপট খোলে, দেখতে প্রিমিয়াম।" data-en="From restaurant QR menus to business websites — fast on mobile, premium to look at.">রেস্টুরেন্টের QR মেনু থেকে ব্যবসার ওয়েবসাইট — মোবাইলে ঝটপট খোলে, দেখতে প্রিমিয়াম।</p></div>
+      <div class="price"><small data-bn="শুরু" data-en="from">শুরু</small><b>$25</b> <span class="arrow">↗</span></div></a>
+    <a class="svc reveal" href="https://www.fiverr.com/rubelctg123/build-a-responsive-business-website-or-web-application" target="_blank" rel="noopener">
+      <span class="no">/03</span>
+      <div><h3>AI Chatbot</h3><p data-bn="বাংলা-ইংরেজি বোঝে এমন চ্যাটবট — গ্রাহকের প্রশ্নের উত্তর দেবে দিনরাত, আপনি ঘুমালেও।" data-en="A chatbot that understands Bangla and English — answering customers day and night, even while you sleep.">বাংলা-ইংরেজি বোঝে এমন চ্যাটবট — গ্রাহকের প্রশ্নের উত্তর দেবে দিনরাত, আপনি ঘুমালেও।</p></div>
+      <div class="price"><small data-bn="শুরু" data-en="from">শুরু</small><b>$80</b> <span class="arrow">↗</span></div></a>
+  </div>
+</div></section>
+
+<!-- ===== WORK / LIVE DEMOS ===== -->
+<section id="work"><div class="wrap">
+  <span class="sec-tag">03</span>
+  <p class="eyebrow reveal" data-bn="আমার কাজ — লাইভ ডেমো" data-en="My work — live demos">আমার কাজ — লাইভ ডেমো</p>
+  <h2 class="title reveal" data-bn="প্রতিটা ডেমো <span class='red'>লাইভ</span>, চাপ দিলেই চলবে" data-en="Every demo is <span class='red'>live</span> — tap and it runs">প্রতিটা ডেমো <span class="red">লাইভ</span>, চাপ দিলেই চলবে</h2>
+  <p class="lead reveal" data-bn="কার্ডগুলো টেনে ঘোরান বা তীর বোতাম চাপুন। সামনের কার্ডে চাপ দিলেই সেই লাইভ ডেমো খুলবে।" data-en="Drag to spin the cards or use the arrows. Tap the front card and that live demo opens.">কার্ডগুলো টেনে ঘোরান বা তীর বোতাম চাপুন। সামনের কার্ডে চাপ দিলেই সেই লাইভ ডেমো খুলবে।</p>
+  <div class="ring-zone" id="ringZone">
+    <div class="ring" id="ring">
+      <a class="ring-card" href="demos/qr-menu.html"><img src="assets/qrmenu-sample.jpg" alt="QR menu demo"><div class="rc-body"><h3 data-bn="QR মেনু" data-en="QR Menu">QR মেনু</h3><p data-bn="রেস্টুরেন্টের ডিজিটাল মেনু" data-en="Digital restaurant menu">রেস্টুরেন্টের ডিজিটাল মেনু</p><span class="open" data-bn="লাইভ ডেমো ↗" data-en="Live demo ↗">লাইভ ডেমো ↗</span></div></a>
+      <a class="ring-card" href="demos/extension.html"><img src="assets/extension-cover.jpg" alt="Chrome extension demo"><div class="rc-body"><h3>Chrome Extension</h3><p>Page Notes — <span data-bn="পেজে নোট রাখুন" data-en="notes on any page">পেজে নোট রাখুন</span></p><span class="open" data-bn="লাইভ ডেমো ↗" data-en="Live demo ↗">লাইভ ডেমো ↗</span></div></a>
+      <a class="ring-card" href="#about"><img src="assets/id-bw.jpg" alt="Jalil Ahmed"><div class="rc-body"><h3>Jalil Ahmed</h3><p data-bn="এই আমিই — আমার সম্পর্কে পড়ুন" data-en="That's me — read about me">এই আমিই — আমার সম্পর্কে পড়ুন</p><span class="open" data-bn="আমার সম্পর্কে ↑" data-en="About me ↑">আমার সম্পর্কে ↑</span></div></a>
+      <a class="ring-card" href="demos/chatbot.html"><img src="assets/chatbot-sample.jpg" alt="AI chatbot demo"><div class="rc-body"><h3>AI Chatbot</h3><p data-bn="বাংলা বোঝে, উত্তর দেয়" data-en="Understands Bangla, replies fast">বাংলা বোঝে, উত্তর দেয়</p><span class="open" data-bn="লাইভ ডেমো ↗" data-en="Live demo ↗">লাইভ ডেমো ↗</span></div></a>
+      <a class="ring-card" href="demos/dashboard.html"><img src="assets/dashboard-cover.jpg" alt="Dashboard demo"><div class="rc-body"><h3>Dashboard</h3><p data-bn="বিক্রি ও স্টকের হিসাব এক পর্দায়" data-en="Sales &amp; stock on one screen">বিক্রি ও স্টকের হিসাব এক পর্দায়</p><span class="open" data-bn="লাইভ ডেমো ↗" data-en="Live demo ↗">লাইভ ডেমো ↗</span></div></a>
+      <a class="ring-card" href="demos/landing.html"><img src="assets/landing-cover.jpg" alt="Landing page demo"><div class="rc-body"><h3 data-bn="ল্যান্ডিং পেজ" data-en="Landing Page">ল্যান্ডিং পেজ</h3><p data-bn="ব্যবসার জন্য বিক্রয় পৃষ্ঠা" data-en="A sales page for your business">ব্যবসার জন্য বিক্রয় পৃষ্ঠা</p><span class="open" data-bn="লাইভ ডেমো ↗" data-en="Live demo ↗">লাইভ ডেমো ↗</span></div></a>
+    </div>
+  </div>
+  <div class="ring-nav">
+    <button class="ring-btn" id="ringPrev" aria-label="Previous">←</button>
+    <span class="ring-hint" data-bn="টেনে ঘোরান" data-en="Drag to spin">টেনে ঘোরান</span>
+    <button class="ring-btn" id="ringNext" aria-label="Next">→</button>
+  </div>
+  <div class="demo-links">
+    <a href="demos/qr-menu.html">📱 QR Menu</a>
+    <a href="demos/extension.html">🧩 Extension</a>
+    <a href="demos/chatbot.html">🤖 AI Chatbot</a>
+    <a href="demos/dashboard.html">📊 Dashboard</a>
+    <a href="demos/landing.html">🌐 Landing Page</a>
+  </div>
+</div></section>
+
+<!-- ===== PROCESS ===== -->
 <section id="process" class="dark"><div class="wrap">
-<p class="eyebrow reveal" data-bn="কাজের ধাপ" data-en="How it works">কাজের ধাপ</p>
-<h2 class="title reveal" data-bn="চার ধাপ, <span style='color:var(--accent2)'>কোনো চমক নেই</span>" data-en="Four steps, <span style='color:var(--accent2)'>no surprises</span>">চার ধাপ, <span style="color:var(--accent2)">কোনো চমক নেই</span></h2>
-<div class="steps">
-<div class="step reveal"><div class="n">01</div><h3 data-bn="কথা বলুন" data-en="We talk">কথা বলুন</h3><p data-bn="আপনার দরকারটা শুনি, প্রশ্ন করি, বুঝে নিই ঠিক কী লাগবে।" data-en="I listen, ask questions, and understand exactly what you need.">আপনার দরকারটা শুনি, প্রশ্ন করি, বুঝে নিই ঠিক কী লাগবে।</p></div>
-<div class="step reveal"><div class="n">02</div><h3 data-bn="দাম ও সময় ঠিক" data-en="Price & time agreed">দাম ও সময় ঠিক</h3><p data-bn="শুরু করার আগেই দাম আর ডেলিভারির সময় পরিষ্কার — মাঝপথে বাড়তি খরচ নেই।" data-en="Price and delivery time are clear before we start — no mid-way surprises.">শুরু করার আগেই দাম আর ডেলিভারির সময় পরিষ্কার — মাঝপথে বাড়তি খরচ নেই।</p></div>
-<div class="step reveal"><div class="n">03</div><h3 data-bn="বানানো ও দেখানো" data-en="Build & show">বানানো ও দেখানো</h3><p data-bn="কাজ চলাকালে অগ্রগতি দেখাই, আপনার মতামত নিয়ে ঠিক করি।" data-en="You see progress as it happens and give feedback along the way.">কাজ চলাকালে অগ্রগতি দেখাই, আপনার মতামত নিয়ে ঠিক করি।</p></div>
-<div class="step reveal"><div class="n">04</div><h3 data-bn="হস্তান্তর ও সাপোর্ট" data-en="Handover & support">হস্তান্তর ও সাপোর্ট</h3><p data-bn="সব ফাইল বুঝিয়ে দিই, ব্যবহার শেখাই, পরে সমস্যা হলেও পাশে থাকি।" data-en="Full handover with guidance, and support if anything comes up later.">সব ফাইল বুঝিয়ে দিই, ব্যবহার শেখাই, পরে সমস্যা হলেও পাশে থাকি।</p></div>
-</div></div></section>
+  <span class="sec-tag">04</span>
+  <p class="eyebrow reveal" data-bn="কাজের ধাপ" data-en="How it works">কাজের ধাপ</p>
+  <h2 class="title reveal" data-bn="চার ধাপ, <span class='red'>কোনো চমক নেই</span>" data-en="Four steps, <span class='red'>no surprises</span>">চার ধাপ, <span class="red">কোনো চমক নেই</span></h2>
+  <div class="steps">
+    <div class="step reveal"><div class="n">01</div><h3 data-bn="কথা বলুন" data-en="We talk">কথা বলুন</h3><p data-bn="আপনার দরকারটা শুনি, প্রশ্ন করি, বুঝে নিই ঠিক কী লাগবে।" data-en="I listen, ask questions, and understand exactly what you need.">আপনার দরকারটা শুনি, প্রশ্ন করি, বুঝে নিই ঠিক কী লাগবে।</p></div>
+    <div class="step reveal"><div class="n">02</div><h3 data-bn="দাম ও সময় ঠিক" data-en="Price &amp; time agreed">দাম ও সময় ঠিক</h3><p data-bn="শুরু করার আগেই দাম আর ডেলিভারির সময় পরিষ্কার — মাঝপথে বাড়তি খরচ নেই।" data-en="Price and delivery time are clear before we start — no mid-way surprises.">শুরু করার আগেই দাম আর ডেলিভারির সময় পরিষ্কার — মাঝপথে বাড়তি খরচ নেই।</p></div>
+    <div class="step reveal"><div class="n">03</div><h3 data-bn="বানানো ও দেখানো" data-en="Build &amp; show">বানানো ও দেখানো</h3><p data-bn="কাজ চলাকালে অগ্রগতি দেখাই, আপনার মতামত নিয়ে ঠিক করি।" data-en="You see progress as it happens and give feedback along the way.">কাজ চলাকালে অগ্রগতি দেখাই, আপনার মতামত নিয়ে ঠিক করি।</p></div>
+    <div class="step reveal"><div class="n">04</div><h3 data-bn="হস্তান্তর ও সাপোর্ট" data-en="Handover &amp; support">হস্তান্তর ও সাপোর্ট</h3><p data-bn="সব ফাইল বুঝিয়ে দিই, ব্যবহার শেখাই, পরে সমস্যা হলেও পাশে থাকি।" data-en="Full handover with guidance, and support if anything comes up later.">সব ফাইল বুঝিয়ে দিই, ব্যবহার শেখাই, পরে সমস্যা হলেও পাশে থাকি।</p></div>
+  </div>
+  <div class="id-wrap reveal">
+    <div class="id-card" id="idCard">
+      <div class="id-top">
+        <img src="assets/id-color.jpg" alt="Jalil Ahmed">
+        <div><h3>JALIL<br>AHMED</h3><p data-bn="ফ্রিল্যান্স ডেভেলপার<br>Extension · QR Menu · AI Chatbot" data-en="Freelance Developer<br>Extension · QR Menu · AI Chatbot">ফ্রিল্যান্স ডেভেলপার<br>Extension · QR Menu · AI Chatbot</p></div>
+      </div>
+      <div class="id-rows">
+        <div><small data-bn="অবস্থান" data-en="Location">অবস্থান</small><span data-bn="চট্টগ্রাম, বাংলাদেশ" data-en="Chattogram, Bangladesh">চট্টগ্রাম, বাংলাদেশ</span></div>
+        <div><small data-bn="ভাষা" data-en="Languages">ভাষা</small><span data-bn="বাংলা · English" data-en="Bangla · English">বাংলা · English</span></div>
+        <div><small>WhatsApp</small><span>+880 1836-638059</span></div>
+        <div><small>Email</small><span style="font-size:15px">rubelctg1237@gmail.com</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
 
-<!-- STORY -->
-<section id="story" class="dark" style="padding-top:20px"><div class="wrap">
-<p class="eyebrow reveal" data-bn="বায়োডাটা" data-en="Biodata">বায়োডাটা</p>
-<h2 class="title reveal" data-bn="আমার <span style='color:var(--accent2)'>পথচলা</span>" data-en="My <span style='color:var(--accent2)'>story</span>">আমার <span style="color:var(--accent2)">পথচলা</span></h2>
-<div class="story-grid">
-<div>
-<div class="timeline">
-<div class="tl reveal"><small data-bn="কনটেন্ট ক্রিয়েটর" data-en="Content creator">কনটেন্ট ক্রিয়েটর</small>
-<h3>Funny Video BD & BloomKids</h3>
-<p data-bn="নিজের YouTube চ্যানেল Funny Video BD চালাই, স্ত্রীর BloomKids চ্যানেলও পরিচালনা করি — প্রতিদিন ভিডিও বানানো, যাচাই আর প্রকাশের পুরো ব্যবস্থা নিজের হাতে। দর্শক কী চায়, সেটা সংখ্যা দেখে বুঝতে শিখেছি।" data-en="I run my YouTube channel Funny Video BD and manage my wife's BloomKids channel — daily production, verification and publishing, all hands-on. I learned to read what audiences want from real numbers.">নিজের YouTube চ্যানেল Funny Video BD চালাই, স্ত্রীর BloomKids চ্যানেলও পরিচালনা করি — প্রতিদিন ভিডিও বানানো, যাচাই আর প্রকাশের পুরো ব্যবস্থা নিজের হাতে। দর্শক কী চায়, সেটা সংখ্যা দেখে বুঝতে শিখেছি।</p></div>
-<div class="tl reveal"><small data-bn="নিজের প্রয়োজনে বানানো" data-en="Built for a real need">নিজের প্রয়োজনে বানানো</small>
-<h3 data-bn="IVAC স্লট বুকিং Extension" data-en="IVAC Slot Booking Extension">IVAC স্লট বুকিং Extension</h3>
-<p data-bn="ভিসা অ্যাপয়েন্টমেন্টের স্লট ধরার কঠিন কাজটা সহজ করতে নিজে Chrome Extension বানিয়েছি — বারবার পরীক্ষা করে, ভুল শুধরে, আসল কাজে ব্যবহার করে। সফটওয়্যার আমার কাছে শখ নয়, প্রয়োজন মেটানোর হাতিয়ার।" data-en="To make catching visa appointment slots easier, I built my own Chrome extension — tested repeatedly, fixed through real use. Software for me is not a hobby; it is a tool that solves real problems.">ভিসা অ্যাপয়েন্টমেন্টের স্লট ধরার কঠিন কাজটা সহজ করতে নিজে Chrome Extension বানিয়েছি — বারবার পরীক্ষা করে, ভুল শুধরে, আসল কাজে ব্যবহার করে। সফটওয়্যার আমার কাছে শখ নয়, প্রয়োজন মেটানোর হাতিয়ার।</p></div>
-<div class="tl reveal"><small>December 2026</small>
-<h3 data-bn="ফ্রিল্যান্স সার্ভিস চালু" data-en="Freelance services launched">ফ্রিল্যান্স সার্ভিস চালু</h3>
-<p data-bn="এখন সেই অভিজ্ঞতাই আপনার কাজে লাগাতে চাই — Fiverr-এ সার্ভিস চালু করেছি, আর এই ওয়েবসাইটে সব ডেমো খোলামেলা রেখেছি যাতে সিদ্ধান্ত নেওয়ার আগেই কাজ দেখে নিতে পারেন।" data-en="Now I offer that experience to you — services live on Fiverr, and every demo open on this site so you can judge the work before deciding.">এখন সেই অভিজ্ঞতাই আপনার কাজে লাগাতে চাই — Fiverr-এ সার্ভিস চালু করেছি, আর এই ওয়েবসাইটে সব ডেমো খোলামেলা রেখেছি যাতে সিদ্ধান্ত নেওয়ার আগেই কাজ দেখে নিতে পারেন।</p></div>
-</div>
-<div class="id-wrap reveal"><div class="id-card" id="idCard">
-<div class="id-top"><span>JALIL AHMED</span><b>● AVAILABLE</b></div>
-<div class="id-main"><img src="assets/id-bw.jpg" alt="Jalil Ahmed ID photo">
-<div><h3>JALIL<br>AHMED</h3><p data-bn="ফ্রিল্যান্স ডেভেলপার<br>Extension · QR Menu · AI Chatbot" data-en="Freelance Developer<br>Extension · QR Menu · AI Chatbot">ফ্রিল্যান্স ডেভেলপার<br>Extension · QR Menu · AI Chatbot</p></div></div>
-<div class="chip"></div>
-<div class="id-rows">
-<div><small data-bn="অবস্থান" data-en="Location">অবস্থান</small><span data-bn="চট্টগ্রাম, বাংলাদেশ" data-en="Chattogram, Bangladesh">চট্টগ্রাম, বাংলাদেশ</span></div>
-<div><small data-bn="ভাষা" data-en="Languages">ভাষা</small><span data-bn="বাংলা · English" data-en="Bangla · English">বাংলা · English</span></div>
-<div><small>Email</small><span>rubelctg1237@gmail.com</span></div>
-<div><small>WhatsApp</small><span>+880 1836-638059</span></div>
-</div></div></div>
-</div>
-<div class="story-photos">
-<img class="river reveal" src="assets/story-river.jpg" alt="Jalil Ahmed by the river in Chattogram">
-<img class="formal reveal" src="assets/story-formal.jpg" alt="Jalil Ahmed at the sea beach">
-</div>
-</div></div></section>
-
-<!-- TOOLKIT -->
+<!-- ===== TOOLKIT ===== -->
 <section id="toolkit"><div class="wrap">
-<p class="eyebrow reveal" data-bn="কাজের পেছনের টুল" data-en="The toolkit behind the work">কাজের পেছনের টুল</p>
-<h2 class="title reveal"><span class="ghost" data-text="TOOLKIT">TOOLKIT</span></h2>
-<div class="tools">
-<div class="tool reveal"><span>🧩</span>Chrome Extensions<small>Manifest V3 · Storage API</small></div>
-<div class="tool reveal"><span>🌐</span>HTML · CSS · JavaScript<small data-bn="দ্রুত, হালকা ওয়েবসাইট" data-en="Fast, lightweight websites">দ্রুত, হালকা ওয়েবসাইট</small></div>
-<div class="tool reveal"><span>🤖</span>AI Chatbots<small data-bn="বাংলা + ইংরেজি" data-en="Bangla + English">বাংলা + ইংরেজি</small></div>
-<div class="tool reveal"><span>📱</span>QR Menus<small data-bn="স্ক্যান করলেই মেনু" data-en="Scan and see the menu">স্ক্যান করলেই মেনু</small></div>
-<div class="tool reveal"><span>📊</span>Dashboards<small data-bn="হিসাব এক পর্দায়" data-en="Your numbers, one screen">হিসাব এক পর্দায়</small></div>
-<div class="tool reveal"><span>⚙️</span>Automation<small data-bn="বারবারের কাজ যন্ত্রে" data-en="Repetitive work, automated">বারবারের কাজ যন্ত্রে</small></div>
-</div></div></section>
+  <span class="sec-tag">05</span>
+  <p class="eyebrow reveal" data-bn="কাজের পেছনের টুল" data-en="The toolkit behind the work">কাজের পেছনের টুল</p>
+  <h2 class="title reveal">TOOLKIT</h2>
+  <div class="tools">
+    <div class="tool reveal"><span>🧩</span>Chrome Extensions<small>Manifest V3 · Storage API</small></div>
+    <div class="tool reveal"><span>🌐</span>HTML · CSS · JavaScript<small data-bn="দ্রুত, হালকা ওয়েবসাইট" data-en="Fast, lightweight websites">দ্রুত, হালকা ওয়েবসাইট</small></div>
+    <div class="tool reveal"><span>🤖</span>AI Chatbots<small data-bn="বাংলা + ইংরেজি" data-en="Bangla + English">বাংলা + ইংরেজি</small></div>
+    <div class="tool reveal"><span>📱</span>QR Menus<small data-bn="স্ক্যান করলেই মেনু" data-en="Scan and see the menu">স্ক্যান করলেই মেনু</small></div>
+    <div class="tool reveal"><span>📊</span>Dashboards<small data-bn="হিসাব এক পর্দায়" data-en="Your numbers, one screen">হিসাব এক পর্দায়</small></div>
+    <div class="tool reveal"><span>⚙️</span>Automation<small data-bn="বারবারের কাজ যন্ত্রে" data-en="Repetitive work, automated">বারবারের কাজ যন্ত্রে</small></div>
+  </div>
+</div></section>
 
-<!-- FAQ -->
-<section id="faq" style="padding-top:20px"><div class="wrap">
-<p class="eyebrow reveal" data-bn="সাধারণ প্রশ্ন" data-en="Questions">সাধারণ প্রশ্ন</p>
-<h2 class="title reveal">FAQ</h2>
-<div class="faq">
-<details class="reveal"><summary data-bn="দাম কত পড়বে?" data-en="How much will it cost?">দাম কত পড়বে?</summary>
-<p data-bn="Extension শুরু $30, QR মেনু/ওয়েবসাইট $25, AI চ্যাটবট $80 থেকে। কাজের আকার অনুযায়ী চূড়ান্ত দাম শুরুতেই পরিষ্কার করে জানিয়ে দিই — মাঝপথে বাড়ে না।" data-en="Extensions from $30, QR menu/website from $25, AI chatbot from $80. The final price is agreed clearly before we start — it never grows mid-way.">Extension শুরু $30, QR মেনু/ওয়েবসাইট $25, AI চ্যাটবট $80 থেকে। কাজের আকার অনুযায়ী চূড়ান্ত দাম শুরুতেই পরিষ্কার করে জানিয়ে দিই — মাঝপথে বাড়ে না।</p></details>
-<details class="reveal"><summary data-bn="কতদিন লাগবে?" data-en="How long will it take?">কতদিন লাগবে?</summary>
-<p data-bn="ছোট কাজ সাধারণত ২–৫ দিন, বড় কাজে বেশি। শুরুতেই সময় বলে দিই এবং অগ্রগতি দেখিয়ে যাই।" data-en="Small jobs usually 2–5 days, larger ones more. You get a timeline up front and progress updates throughout.">ছোট কাজ সাধারণত ২–৫ দিন, বড় কাজে বেশি। শুরুতেই সময় বলে দিই এবং অগ্রগতি দেখিয়ে যাই।</p></details>
-<details class="reveal"><summary data-bn="পেমেন্ট কীভাবে করবো?" data-en="How do I pay?">পেমেন্ট কীভাবে করবো?</summary>
-<p data-bn="Fiverr-এর মাধ্যমে অর্ডার করলে পেমেন্ট প্ল্যাটফর্মের কাছেই নিরাপদে থাকে, কাজ বুঝে পেয়ে তারপর ছাড় হয়। সরাসরি কাজের ক্ষেত্রে আলোচনা করে ঠিক করা হয়।" data-en="Ordering through Fiverr keeps your payment safe with the platform until you approve the work. Direct work is arranged by discussion.">Fiverr-এর মাধ্যমে অর্ডার করলে পেমেন্ট প্ল্যাটফর্মের কাছেই নিরাপদে থাকে, কাজ বুঝে পেয়ে তারপর ছাড় হয়। সরাসরি কাজের ক্ষেত্রে আলোচনা করে ঠিক করা হয়।</p></details>
-<details class="reveal"><summary data-bn="কাজের পর সাপোর্ট পাবো?" data-en="Support after delivery?">কাজের পর সাপোর্ট পাবো?</summary>
-<p data-bn="অবশ্যই। হস্তান্তরের সময় ব্যবহার বুঝিয়ে দিই, পরে কোনো সমস্যা বা ছোট বদল দরকার হলে মেসেজ করলেই হবে।" data-en="Of course. I explain everything at handover, and if a problem or small change comes up later, just message me.">অবশ্যই। হস্তান্তরের সময় ব্যবহার বুঝিয়ে দিই, পরে কোনো সমস্যা বা ছোট বদল দরকার হলে মেসেজ করলেই হবে।</p></details>
-<details class="reveal"><summary data-bn="আমার আইডিয়া কি গোপন থাকবে?" data-en="Will my idea stay private?">আমার আইডিয়া কি গোপন থাকবে?</summary>
-<p data-bn="হ্যাঁ। আপনার ব্যবসার তথ্য ও আইডিয়া অন্য কারো সাথে ভাগ করি না।" data-en="Yes. Your business details and ideas are never shared with anyone.">হ্যাঁ। আপনার ব্যবসার তথ্য ও আইডিয়া অন্য কারো সাথে ভাগ করি না।</p></details>
-</div></div></section>
+<!-- ===== FAQ ===== -->
+<section id="faq" style="padding-top:16px"><div class="wrap">
+  <span class="sec-tag">06</span>
+  <p class="eyebrow reveal" data-bn="সাধারণ প্রশ্ন" data-en="Questions">সাধারণ প্রশ্ন</p>
+  <h2 class="title reveal">FAQ</h2>
+  <div class="faq">
+    <details class="reveal"><summary data-bn="দাম কত পড়বে?" data-en="How much will it cost?">দাম কত পড়বে?</summary>
+      <p data-bn="Extension শুরু $30, QR মেনু/ওয়েবসাইট $25, AI চ্যাটবট $80 থেকে। কাজের আকার অনুযায়ী চূড়ান্ত দাম শুরুতেই পরিষ্কার করে জানিয়ে দিই — মাঝপথে বাড়ে না।" data-en="Extensions from $30, QR menu/website from $25, AI chatbot from $80. The final price is agreed clearly before we start — it never grows mid-way.">Extension শুরু $30, QR মেনু/ওয়েবসাইট $25, AI চ্যাটবট $80 থেকে। কাজের আকার অনুযায়ী চূড়ান্ত দাম শুরুতেই পরিষ্কার করে জানিয়ে দিই — মাঝপথে বাড়ে না।</p></details>
+    <details class="reveal"><summary data-bn="কতদিন লাগবে?" data-en="How long will it take?">কতদিন লাগবে?</summary>
+      <p data-bn="ছোট কাজ সাধারণত ২–৫ দিন, বড় কাজে বেশি। শুরুতেই সময় বলে দিই এবং অগ্রগতি দেখিয়ে যাই।" data-en="Small jobs usually 2–5 days, larger ones more. You get a timeline up front and progress updates throughout.">ছোট কাজ সাধারণত ২–৫ দিন, বড় কাজে বেশি। শুরুতেই সময় বলে দিই এবং অগ্রগতি দেখিয়ে যাই।</p></details>
+    <details class="reveal"><summary data-bn="পেমেন্ট কীভাবে করবো?" data-en="How do I pay?">পেমেন্ট কীভাবে করবো?</summary>
+      <p data-bn="Fiverr-এর মাধ্যমে অর্ডার করলে পেমেন্ট প্ল্যাটফর্মের কাছেই নিরাপদে থাকে, কাজ বুঝে পেয়ে তারপর ছাড় হয়। সরাসরি কাজের ক্ষেত্রে আলোচনা করে ঠিক করা হয়।" data-en="Ordering through Fiverr keeps your payment safe with the platform until you approve the work. Direct work is arranged by discussion.">Fiverr-এর মাধ্যমে অর্ডার করলে পেমেন্ট প্ল্যাটফর্মের কাছেই নিরাপদে থাকে, কাজ বুঝে পেয়ে তারপর ছাড় হয়। সরাসরি কাজের ক্ষেত্রে আলোচনা করে ঠিক করা হয়।</p></details>
+    <details class="reveal"><summary data-bn="কাজের পর সাপোর্ট পাবো?" data-en="Support after delivery?">কাজের পর সাপোর্ট পাবো?</summary>
+      <p data-bn="অবশ্যই। হস্তান্তরের সময় ব্যবহার বুঝিয়ে দিই, পরে কোনো সমস্যা বা ছোট বদল দরকার হলে মেসেজ করলেই হবে।" data-en="Of course. I explain everything at handover, and if a problem or small change comes up later, just message me.">অবশ্যই। হস্তান্তরের সময় ব্যবহার বুঝিয়ে দিই, পরে কোনো সমস্যা বা ছোট বদল দরকার হলে মেসেজ করলেই হবে।</p></details>
+    <details class="reveal"><summary data-bn="আমার আইডিয়া কি গোপন থাকবে?" data-en="Will my idea stay private?">আমার আইডিয়া কি গোপন থাকবে?</summary>
+      <p data-bn="হ্যাঁ। আপনার ব্যবসার তথ্য ও আইডিয়া অন্য কারো সাথে ভাগ করি না।" data-en="Yes. Your business details and ideas are never shared with anyone.">হ্যাঁ। আপনার ব্যবসার তথ্য ও আইডিয়া অন্য কারো সাথে ভাগ করি না।</p></details>
+  </div>
+</div></section>
 
-<!-- CONTACT -->
+<!-- ===== CONTACT ===== -->
 <section id="contact"><div class="wrap">
-<p class="eyebrow reveal" data-bn="যোগাযোগ" data-en="Contact">যোগাযোগ</p>
-<h2 class="big-cta reveal" data-bn="কাজ তো দেখলেন,<br>এবার সিদ্ধান্ত <span>আপনার</span>।" data-en="You've seen the work.<br>Your <span>move</span>.">কাজ তো দেখলেন,<br>এবার সিদ্ধান্ত <span>আপনার</span>।</h2>
-<div class="contact-grid">
-<div>
-<img class="contact-photo reveal" src="assets/contact.jpg" alt="Jalil Ahmed">
-<div class="direct reveal">
-<div>💬 WhatsApp: <a id="waDirect" href="#" target="_blank" rel="noopener">+880 1836-638059</a></div>
-<div>✉️ Email: <a href="mailto:rubelctg1237@gmail.com">rubelctg1237@gmail.com</a></div>
-<div>📍 <span data-bn="চট্টগ্রাম, বাংলাদেশ" data-en="Chattogram, Bangladesh">চট্টগ্রাম, বাংলাদেশ</span></div>
-</div>
-</div>
-<div>
-<div class="contact-btns reveal">
-<a class="btn red" id="waBtn" href="#" target="_blank" rel="noopener" data-bn="💬 WhatsApp-এ মেসেজ করুন" data-en="💬 Message on WhatsApp">💬 WhatsApp-এ মেসেজ করুন</a>
-<a class="btn light" href="mailto:rubelctg1237@gmail.com" data-bn="✉️ ইমেইল করুন" data-en="✉️ Send email">✉️ ইমেইল করুন</a>
-</div>
-<p class="lead reveal" style="color:var(--muted-d)" data-bn="Fiverr-এ নিরাপদে অর্ডার করতে:" data-en="Order safely on Fiverr:">Fiverr-এ নিরাপদে অর্ডার করতে:</p>
-<div class="contact-btns reveal">
-<a class="btn light" href="http://www.fiverr.com/s/BbwVNEb" target="_blank" rel="noopener">🧩 Extension — Fiverr ↗</a>
-<a class="btn light" href="http://www.fiverr.com/s/d0Ny1w2" target="_blank" rel="noopener">📱 QR Menu — Fiverr ↗</a>
-<a class="btn light" href="https://www.fiverr.com/rubelctg123/build-a-responsive-business-website-or-web-application" target="_blank" rel="noopener">🤖 AI Chatbot — Fiverr ↗</a>
-</div>
-<form class="contact reveal" id="contactForm">
-<b style="font-size:20px" data-bn="অথবা এখান থেকে বার্তা পাঠান" data-en="Or send a message from here">অথবা এখান থেকে বার্তা পাঠান</b>
-<label data-bn="আপনার নাম" data-en="Your name">আপনার নাম</label>
-<input name="name" required>
-<label data-bn="কোন সার্ভিস দরকার?" data-en="Which service do you need?">কোন সার্ভিস দরকার?</label>
-<select name="service"><option>Chrome Extension</option><option>QR Menu / Website</option><option>AI Chatbot</option><option data-bn="অন্য কিছু" data-en="Something else">অন্য কিছু</option></select>
-<label data-bn="আপনার বার্তা" data-en="Your message">আপনার বার্তা</label>
-<textarea name="message" rows="4" required></textarea>
-<button class="btn red" type="submit" style="margin-top:20px" data-bn="WhatsApp-এ পাঠান" data-en="Send via WhatsApp">WhatsApp-এ পাঠান</button>
-<div id="formMsg"></div>
-</form>
-</div></div></div></section>
+  <span class="sec-tag">07</span>
+  <p class="eyebrow reveal" data-bn="যোগাযোগ" data-en="Contact">যোগাযোগ</p>
+  <h2 class="big-cta reveal" data-bn="কাজ তো দেখলেন,<br>এবার সিদ্ধান্ত <span>আপনার</span>।" data-en="You've seen the work.<br>Your <span>move</span>.">কাজ তো দেখলেন,<br>এবার সিদ্ধান্ত <span>আপনার</span>।</h2>
+  <div class="contact-grid">
+    <div>
+      <img class="contact-photo reveal" src="assets/contact.jpg" alt="Jalil Ahmed">
+      <div class="direct reveal">
+        <div>💬 WhatsApp: <a id="waDirect" href="https://wa.me/8801836638059" target="_blank" rel="noopener">+880 1836-638059</a></div>
+        <div>✉️ Email: <a href="mailto:rubelctg1237@gmail.com">rubelctg1237@gmail.com</a></div>
+        <div>📍 <span data-bn="চট্টগ্রাম, বাংলাদেশ" data-en="Chattogram, Bangladesh">চট্টগ্রাম, বাংলাদেশ</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="contact-btns reveal">
+        <a class="btn red" id="waBtn" href="https://wa.me/8801836638059" target="_blank" rel="noopener" data-bn="💬 WhatsApp-এ মেসেজ করুন" data-en="💬 Message on WhatsApp">💬 WhatsApp-এ মেসেজ করুন</a>
+        <a class="btn light" href="mailto:rubelctg1237@gmail.com" data-bn="✉️ ইমেইল করুন" data-en="✉️ Send email">✉️ ইমেইল করুন</a>
+      </div>
+      <p class="lead reveal" style="color:var(--muted-d)" data-bn="Fiverr-এ নিরাপদে অর্ডার করতে:" data-en="Order safely on Fiverr:">Fiverr-এ নিরাপদে অর্ডার করতে:</p>
+      <div class="contact-btns reveal">
+        <a class="btn light" href="http://www.fiverr.com/s/BbwVNEb" target="_blank" rel="noopener">🧩 Extension — Fiverr ↗</a>
+        <a class="btn light" href="http://www.fiverr.com/s/d0Ny1w2" target="_blank" rel="noopener">📱 QR Menu — Fiverr ↗</a>
+        <a class="btn light" href="https://www.fiverr.com/rubelctg123/build-a-responsive-business-website-or-web-application" target="_blank" rel="noopener">🤖 AI Chatbot — Fiverr ↗</a>
+      </div>
+      <form class="contact reveal" id="contactForm">
+        <b style="font-size:20px" data-bn="অথবা এখান থেকে বার্তা পাঠান" data-en="Or send a message from here">অথবা এখান থেকে বার্তা পাঠান</b>
+        <label data-bn="আপনার নাম" data-en="Your name">আপনার নাম</label>
+        <input name="name" required>
+        <label data-bn="কোন সার্ভিস দরকার?" data-en="Which service do you need?">কোন সার্ভিস দরকার?</label>
+        <select name="service"><option>Chrome Extension</option><option>QR Menu / Website</option><option>AI Chatbot</option><option data-bn="অন্য কিছু" data-en="Something else">অন্য কিছু</option></select>
+        <label data-bn="আপনার বার্তা" data-en="Your message">আপনার বার্তা</label>
+        <textarea name="message" rows="4" required></textarea>
+        <button class="btn red" type="submit" style="margin-top:20px" data-bn="WhatsApp-এ পাঠান" data-en="Send via WhatsApp">WhatsApp-এ পাঠান</button>
+        <div id="formMsg"></div>
+      </form>
+    </div>
+  </div>
+</div></section>
 
 <footer><div class="wrap foot-in">
-<a class="logo" href="#hero">JALIL<b>.</b>AHMED</a>
-<div><a href="mailto:rubelctg1237@gmail.com" style="color:var(--accent2);text-decoration:none;font-weight:600">rubelctg1237@gmail.com</a> · +880 1836-638059</div>
-<div data-bn="© ২০২৬ জলিল আহমেদ · চট্টগ্রাম, বাংলাদেশ থেকে" data-en="© 2026 Jalil Ahmed · From Chattogram, Bangladesh">© ২০২৬ জলিল আহমেদ · চট্টগ্রাম, বাংলাদেশ থেকে</div>
+  <a class="logo" href="#hero">JALIL<b>.</b>AHMED</a>
+  <div><a href="mailto:rubelctg1237@gmail.com" style="color:var(--accent2);text-decoration:none;font-weight:600">rubelctg1237@gmail.com</a> · +880 1836-638059</div>
+  <div data-bn="© ২০২৬ জলিল আহমেদ · চট্টগ্রাম, বাংলাদেশ থেকে" data-en="© 2026 Jalil Ahmed · From Chattogram, Bangladesh">© ২০২৬ জলিল আহমেদ · চট্টগ্রাম, বাংলাদেশ থেকে</div>
 </div></footer>
 
+<script src="assets/vendor/three.min.js"></script>
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
-<script src="assets/vendor/lenis.min.js"></script>
 <script>
 /* ===== CONFIG (single place) ===== */
 const CONFIG={
   whatsapp:'8801836638059',
   email:'rubelctg1237@gmail.com',
-  waTextBn:'আসসালামু আলাইকুম, আপনার ওয়েবসাইট থেকে এসেছি।',
+  waTextBn:'আসসালামু আলাইকুম, আপনার ওয়েবসাইট থেকে এসেছি',
   waTextEn:"Assalamu alaikum, I came from your website."
 };
 let LANG='bn';
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const weak=(navigator.hardwareConcurrency||8)<=2;
+const isMobile=innerWidth<760;
 function waLink(text){return 'https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(text||(LANG==='bn'?CONFIG.waTextBn:CONFIG.waTextEn));}
 function refreshWa(){document.getElementById('waBtn').href=waLink();document.getElementById('waDirect').href=waLink();}
 refreshWa();
-/* language toggle */
+
+/* ===== marquee ===== */
+(function(){
+  const items=['Chrome Extension','QR Menu','AI Chatbot','Live Demos','Chattogram → World','Fast Reply'];
+  const half=items.map(t=>'<span>'+t+'</span><i>✦</i>').join('');
+  document.getElementById('marqueeTrack').innerHTML=half+half;
+})();
+
+/* ===== language toggle ===== */
 function setLang(l){LANG=l;document.documentElement.lang=l;
- document.querySelectorAll('[data-bn]').forEach(el=>{el.innerHTML=el.dataset[l];});
- document.getElementById('langBn').classList.toggle('on',l==='bn');
- document.getElementById('langEn').classList.toggle('on',l==='en');
- refreshWa();movePill();}
+  document.querySelectorAll('[data-bn]').forEach(el=>{el.innerHTML=el.dataset[l];});
+  document.getElementById('langBn').classList.toggle('on',l==='bn');
+  document.getElementById('langEn').classList.toggle('on',l==='en');
+  refreshWa();movePill();}
 document.getElementById('langBn').onclick=()=>setLang('bn');
 document.getElementById('langEn').onclick=()=>setLang('en');
-/* header + nav pill */
-const header=document.getElementById('header'),pill=document.getElementById('navPill');
-addEventListener('scroll',()=>header.classList.toggle('scrolled',scrollY>40),{passive:true});
-function movePill(){const a=document.querySelector('nav.main a.active');if(!a||!pill)return;pill.style.left=a.offsetLeft+'px';pill.style.width=a.offsetWidth+'px';}
+
+/* ===== nav: pill, active section, mobile menu ===== */
+const pill=document.getElementById('navPill');
+function movePill(){const a=document.querySelector('nav.main a.active');if(!a||!pill||!a.offsetWidth)return;
+  pill.style.left=a.offsetLeft+'px';pill.style.width=a.offsetWidth+'px';}
 const secObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){
- document.querySelectorAll('nav.main a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));movePill();}});},{rootMargin:'-40% 0px -55% 0px'});
-['hero','services','work','story','contact'].forEach(id=>{const el=document.getElementById(id);if(el)secObs.observe(el);});
-addEventListener('resize',movePill);setTimeout(movePill,300);
-/* counters */
+  document.querySelectorAll('nav.main a,.mobile-menu a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));
+  movePill();}});},{rootMargin:'-38% 0px -55% 0px'});
+['hero','about','services','work','contact'].forEach(id=>{const el=document.getElementById(id);if(el)secObs.observe(el);});
+addEventListener('resize',movePill);setTimeout(movePill,350);
+const burger=document.getElementById('burger'),mobileMenu=document.getElementById('mobileMenu');
+burger.onclick=()=>{burger.classList.toggle('open');mobileMenu.classList.toggle('open');};
+mobileMenu.querySelectorAll('a').forEach(a=>a.onclick=()=>{burger.classList.remove('open');mobileMenu.classList.remove('open');});
+
+/* ===== counters ===== */
 const cObs=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;cObs.unobserve(e.target);
- const to=+e.target.dataset.to;let n=0;const t=setInterval(()=>{n++;e.target.textContent=n;if(n>=to)clearInterval(t);},reduced?1:220);});},{threshold:.6});
+  const to=+e.target.dataset.to;let n=0;
+  const t=setInterval(()=>{n++;e.target.textContent=n;if(n>=to)clearInterval(t);},reduced?1:200);});},{threshold:.6});
 document.querySelectorAll('.count').forEach(el=>cObs.observe(el));
-/* ghost echo on scroll velocity */
-let lastY=scrollY,echo=0;
-addEventListener('scroll',()=>{const v=Math.min(Math.abs(scrollY-lastY),60);lastY=scrollY;echo=Math.max(echo,v*.22);},{passive:true});
-(function echoLoop(){echo*=.88;document.documentElement.style.setProperty('--echo',echo.toFixed(1)+'px');requestAnimationFrame(echoLoop);})();
-/* particles */
-(function(){const cv=document.getElementById('particles');if(reduced||weak||!cv)return;
- const ctx=cv.getContext('2d');let W,H,pts=[];
- function size(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;}
- size();addEventListener('resize',size);
- const N=innerWidth<700?36:75;
- for(let i=0;i<N;i++)pts.push({x:Math.random(),y:Math.random(),r:1+Math.random()*2.6,s:.0004+Math.random()*.0012,ph:Math.random()*6.28,c:Math.random()<.3?'232,68,46':'23,19,14'});
- (function draw(t){ctx.clearRect(0,0,W,H);
-  pts.forEach(p=>{p.y-=p.s;if(p.y<-.02){p.y=1.02;p.x=Math.random();}
-   const x=p.x*W+Math.sin(t/900+p.ph)*16,y=p.y*H;
-   ctx.beginPath();ctx.arc(x,y,p.r,0,6.28);ctx.fillStyle=`rgba(${p.c},.5)`;ctx.fill();});
-  requestAnimationFrame(draw);})(0);})();
-/* GSAP hero sequence + reveals */
-if(window.gsap&&window.ScrollTrigger&&!reduced){
- gsap.registerPlugin(ScrollTrigger);
- if(window.Lenis&&innerWidth>820){const lenis=new Lenis({lerp:.09});
-  lenis.on('scroll',ScrollTrigger.update);
-  gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
-  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
-   const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t,{offset:-70});}}));}
- const mm=gsap.matchMedia();
- mm.add('(min-width: 821px)',()=>{
-  const imgs=document.querySelectorAll('#heroPortrait img');
-  const panels=document.querySelectorAll('.hero-panel');
-  const tl=gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom bottom',scrub:.6}});
-  tl.to(imgs[0],{opacity:0,x:-40,duration:1},0.6)
-    .fromTo(imgs[1],{opacity:0,x:50},{opacity:1,x:0,duration:1},0.6)
-    .to(imgs[1],{opacity:0,x:-40,duration:1},2.2)
-    .fromTo(imgs[2],{opacity:0,x:50},{opacity:1,x:0,duration:1},2.2)
-    .to('#heroPortrait',{scale:.82,opacity:.25,x:90,duration:1},3.6);
-  ScrollTrigger.create({trigger:'#hero',start:'top top',end:'bottom bottom',
-   onUpdate:s=>{const i=s.progress<.34?0:s.progress<.72?1:2;
-    panels.forEach((p,j)=>p.classList.toggle('on',j===i));}});
- });
- gsap.utils.toArray('.reveal').forEach(el=>{
-  gsap.to(el,{opacity:1,y:0,duration:.9,ease:'power3.out',
-   scrollTrigger:{trigger:el,start:'top 88%'}});});
-}else{document.querySelectorAll('.reveal').forEach(el=>{el.style.opacity=1;el.style.transform='none';});}
-/* card fan */
-(function(){const zone=document.getElementById('fanZone'),cards=[...zone.querySelectorAll('.fan-card')];
- let angle=0,target=0,dragging=false,startX=0,startA=0,moved=0,paused=false;
- const STEP=innerWidth<700?15:22;
- function render(){angle+=(target-angle)*.08;
-  cards.forEach((c,i)=>{const a=(i-(cards.length-1)/2)*STEP+angle;
-   const norm=((a+180)%360+360)%360-180;
-   c.style.transform=`rotate(${a}deg) translateY(${-Math.cos(norm*Math.PI/180)*72}px)`;
-   c.style.zIndex=100-Math.round(Math.abs(norm));
-   c.style.opacity=Math.abs(norm)>95?.25:1;});
-  requestAnimationFrame(render);}
- render();
- setInterval(()=>{if(!paused&&!dragging&&!reduced)target+=STEP;},3400);
- zone.addEventListener('pointerdown',e=>{dragging=true;moved=0;startX=e.clientX;startA=target;zone.setPointerCapture(e.pointerId);});
- zone.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-startX;moved=Math.max(moved,Math.abs(dx));target=startA+dx*.22;});
- ['pointerup','pointercancel'].forEach(ev=>zone.addEventListener(ev,()=>{dragging=false;
-  target=Math.round(target/STEP)*STEP;}));
- zone.addEventListener('mouseenter',()=>paused=true);
- zone.addEventListener('mouseleave',()=>paused=false);
- zone.addEventListener('touchstart',()=>paused=true,{passive:true});
- zone.addEventListener('touchend',()=>setTimeout(()=>paused=false,2500),{passive:true});
- cards.forEach(c=>c.addEventListener('click',e=>{if(moved>12)e.preventDefault();}));
+
+/* ===== 3D tilt (photo card + ID card) + shine sweep ===== */
+function addTilt(el,maxDeg){
+  if(!el||reduced)return;
+  let raf=null;
+  function onMove(e){
+    const r=el.getBoundingClientRect();
+    const px=(e.clientX-r.left)/r.width-.5, py=(e.clientY-r.top)/r.height-.5;
+    if(raf)cancelAnimationFrame(raf);
+    raf=requestAnimationFrame(()=>{
+      el.style.transform='rotateY('+(px*maxDeg)+'deg) rotateX('+(-py*maxDeg)+'deg)';
+      const shine=el.querySelector('.shine');
+      if(shine)shine.style.transform='translateX('+(-120+ (px+.5)*240)+'%)';
+    });
+  }
+  function reset(){el.style.transition='transform .6s cubic-bezier(.2,.8,.3,1.2)';
+    el.style.transform='rotateY(0deg) rotateX(0deg)';
+    setTimeout(()=>el.style.transition='',650);}
+  el.addEventListener('pointermove',onMove);
+  el.addEventListener('pointerleave',reset);
+}
+addTilt(document.getElementById('photoCard'),13);
+addTilt(document.getElementById('idCard'),10);
+/* gentle idle sway on photo card when no pointer (mobile life) */
+if(!reduced){
+  const card=document.getElementById('photoCard');let swayOn=true,t0=performance.now();
+  card.addEventListener('pointerdown',()=>swayOn=false);
+  (function sway(now){
+    if(swayOn&&matchMedia('(hover: none)').matches){
+      const t=(now-t0)/1000;
+      card.style.transform='rotateY('+(Math.sin(t*.9)*6)+'deg) rotateX('+(Math.cos(t*.7)*4)+'deg)';
+    }
+    requestAnimationFrame(sway);
+  })(t0);
+}
+
+/* ===== 3D ring carousel for demos ===== */
+(function(){
+  const zone=document.getElementById('ringZone'),ring=document.getElementById('ring');
+  const cards=[...ring.children],N=cards.length,step=360/N;
+  let angle=0,target=0,dragging=false,startX=0,startTarget=0,moved=0,autoT=null;
+  function radius(){return innerWidth<700?300:460;}
+  function layout(){cards.forEach((c,i)=>{c.style.transform='rotateY('+(i*step)+'deg) translateZ('+radius()+'px)';});}
+  layout();addEventListener('resize',layout);
+  function render(){
+    angle+=(target-angle)*.085;
+    ring.style.transform='translateZ('+(-radius())+'px) rotateY('+angle+'deg)';
+    requestAnimationFrame(render);
+  }
+  requestAnimationFrame(render);
+  function snap(){target=Math.round(target/step)*step;}
+  function auto(){clearInterval(autoT);if(reduced)return;
+    autoT=setInterval(()=>{if(!dragging&&document.visibilityState==='visible')target-=step;},3400);}
+  auto();
+  zone.addEventListener('pointerdown',e=>{dragging=true;moved=0;startX=e.clientX;startTarget=target;zone.setPointerCapture(e.pointerId);});
+  zone.addEventListener('pointermove',e=>{if(!dragging)return;
+    const dx=e.clientX-startX;moved=Math.max(moved,Math.abs(dx));
+    target=startTarget+dx*.32;});
+  function endDrag(){if(!dragging)return;dragging=false;snap();auto();}
+  zone.addEventListener('pointerup',endDrag);
+  zone.addEventListener('pointercancel',endDrag);
+  /* a drag must not open a demo; a clean tap does */
+  zone.addEventListener('click',e=>{if(moved>9){e.preventDefault();e.stopPropagation();moved=0;}},true);
+  document.getElementById('ringPrev').onclick=()=>{target+=step;auto();};
+  document.getElementById('ringNext').onclick=()=>{target-=step;auto();};
+  /* pause auto-spin while section off-screen */
+  new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)auto();else clearInterval(autoT);});}).observe(zone);
 })();
-/* ID card tilt */
-(function(){const card=document.getElementById('idCard');if(!card||reduced)return;
- card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();
-  const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-  card.style.transform=`rotateY(${x*16}deg) rotateX(${-y*14}deg)`;});
- card.addEventListener('pointerleave',()=>card.style.transform='');})();
-/* contact form -> WhatsApp compose (honest: no fake backend) */
-document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();
- const f=new FormData(e.target);
- const msg=(LANG==='bn'?'আসসালামু আলাইকুম, আমি ':'Assalamu alaikum, I am ')+f.get('name')+
-  (LANG==='bn'?'\nসার্ভিস: ':'\nService: ')+f.get('service')+'\n'+f.get('message');
- document.getElementById('formMsg').textContent=LANG==='bn'
-  ?'WhatsApp খুলছে — সেখানে পাঠালেই বার্তা আমার কাছে পৌঁছাবে।'
-  :'Opening WhatsApp — press send there and your message reaches me.';
- window.open(waLink(msg),'_blank');});
+
+/* ===== GSAP: hero intro + scroll reveals ===== */
+if(window.gsap&&!reduced){
+  gsap.registerPlugin(ScrollTrigger);
+  const tl=gsap.timeline({defaults:{ease:'power3.out'}});
+  tl.from('.hero-copy .eyebrow',{y:26,opacity:0,duration:.6})
+    .from('#heroName',{y:70,opacity:0,duration:.85},'-=.35')
+    .from('.greet,.hero-in h1,.hero-sub',{y:34,opacity:0,duration:.7,stagger:.12},'-=.45')
+    .from('.hero-ctas .btn',{y:26,opacity:0,duration:.55,stagger:.1},'-=.4')
+    .from('.hero-stats .stat',{y:24,opacity:0,duration:.55,stagger:.08},'-=.35')
+    .from('#heroVisual',{x:80,opacity:0,rotate:4,duration:.95,ease:'power3.out'},'-=1.05')
+    .from('.chip',{scale:0,opacity:0,duration:.5,stagger:.12,ease:'back.out(2.2)'},'-=.45');
+  gsap.utils.toArray('.reveal').forEach(el=>{
+    gsap.from(el,{y:46,opacity:0,duration:.85,ease:'power3.out',
+      scrollTrigger:{trigger:el,start:'top 88%'}});
+  });
+  /* parallax: hero name drifts slower than page */
+  gsap.to('#heroName',{y:-46,ease:'none',
+    scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('#heroVisual',{y:56,ease:'none',
+    scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
+}
+
+/* ===== Three.js hero scene: rotating wireframe + particles, mouse-reactive ===== */
+(function(){
+  const canvas=document.getElementById('gl');
+  if(!window.THREE||!canvas)return;
+  let renderer;
+  try{renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});}
+  catch(e){return;}
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,isMobile?1.5:1.75));
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(55,1,.1,100);camera.position.z=9;
+  const group=new THREE.Group();scene.add(group);
+  /* big wireframe icosahedron (ink) */
+  const ico=new THREE.Mesh(
+    new THREE.IcosahedronGeometry(2.55,1),
+    new THREE.MeshBasicMaterial({color:0x17130e,wireframe:true,transparent:true,opacity:.30}));
+  ico.position.set(3.4,.55,-1);group.add(ico);
+  /* red torus knot accent */
+  const knot=new THREE.Mesh(
+    new THREE.TorusKnotGeometry(.85,.26,110,14),
+    new THREE.MeshBasicMaterial({color:0xe8442e,wireframe:true,transparent:true,opacity:.42}));
+  knot.position.set(-4.9,-2.5,-.5);group.add(knot);
+  /* orbiting small octahedrons */
+  const orbiters=[];
+  for(let i=0;i<7;i++){
+    const m=new THREE.Mesh(new THREE.OctahedronGeometry(.16+Math.random()*.14),
+      new THREE.MeshBasicMaterial({color:i%3?0x17130e:0xe8442e,wireframe:true,transparent:true,opacity:.75}));
+    m.userData={r:2.6+Math.random()*2.4,s:.25+Math.random()*.5,ph:Math.random()*6.28,y:(Math.random()-.5)*3.4};
+    group.add(m);orbiters.push(m);
+  }
+  /* particle field */
+  const P=isMobile?420:950,pos=new Float32Array(P*3),col=new Float32Array(P*3);
+  const cInk=new THREE.Color(0x17130e),cRed=new THREE.Color(0xe8442e);
+  for(let i=0;i<P;i++){
+    pos[i*3]=(Math.random()-.5)*17;pos[i*3+1]=(Math.random()-.5)*9.5;pos[i*3+2]=(Math.random()-.5)*5-1;
+    const c=Math.random()<.28?cRed:cInk;
+    col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b;
+  }
+  const pGeo=new THREE.BufferGeometry();
+  pGeo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  pGeo.setAttribute('color',new THREE.BufferAttribute(col,3));
+  const points=new THREE.Points(pGeo,new THREE.PointsMaterial({size:.05,vertexColors:true,transparent:true,opacity:.75}));
+  group.add(points);
+  function size(){
+    const w=canvas.clientWidth,h=canvas.clientHeight;
+    renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+    const s=w<760?.6:1;group.scale.set(s,s,s);
+    ico.position.x=w<760?2.3:3.4;
+    ico.material.opacity=w<760?.16:.30;
+    knot.visible=w>=760;
+  }
+  size();addEventListener('resize',size);
+  let mx=0,my=0,tx=0,ty=0,running=true,visible=true;
+  addEventListener('pointermove',e=>{
+    tx=(e.clientX/innerWidth-.5)*2;ty=(e.clientY/innerHeight-.5)*2;
+  },{passive:true});
+  new IntersectionObserver(es=>{es.forEach(e=>visible=e.isIntersecting);}).observe(canvas);
+  const clock=new THREE.Clock();
+  function frame(){
+    requestAnimationFrame(frame);
+    if(!visible||document.visibilityState!=='visible')return;
+    const t=clock.getElapsedTime();
+    mx+=(tx-mx)*.045;my+=(ty-my)*.045;
+    ico.rotation.x=t*.22+my*.35;ico.rotation.y=t*.3+mx*.45;
+    ico.position.y=.55+Math.sin(t*.8)*.22;
+    knot.rotation.x=t*.4;knot.rotation.y=t*.55;
+    knot.position.y=-2.5+Math.cos(t*.65)*.26;
+    orbiters.forEach(m=>{const u=m.userData;
+      m.position.set(Math.cos(t*u.s+u.ph)*u.r,u.y+Math.sin(t*.9+u.ph)*.35,Math.sin(t*u.s+u.ph)*1.4-1);
+      m.rotation.x=t*1.2;m.rotation.y=t*.9;});
+    points.rotation.y=t*.035+mx*.12;
+    group.rotation.y=mx*.16;group.rotation.x=-my*.1;
+    renderer.render(scene,camera);
+  }
+  if(reduced){renderer.render(scene,camera);}
+  else frame();
+})();
+
+/* ===== contact form -> WhatsApp (honest, no fake backend) ===== */
+document.getElementById('contactForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=new FormData(e.target);
+  const text=(LANG==='bn'
+    ?'আসসালামু আলাইকুম, আমি '+f.get('name')+'। সার্ভিস: '+f.get('service')+'। '+f.get('message')
+    :'Assalamu alaikum, I am '+f.get('name')+'. Service: '+f.get('service')+'. '+f.get('message'));
+  document.getElementById('formMsg').textContent=LANG==='bn'
+    ?'WhatsApp খুলছে — ওখানে Send চাপলেই বার্তা পৌঁছাবে।'
+    :'Opening WhatsApp — press Send there and your message reaches me.';
+  window.open(waLink(text),'_blank');
+});
 </script>
 </body>
 </html>
