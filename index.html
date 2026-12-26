@@ -629,9 +629,9 @@ if(window.gsap&&!reduced){
   ico.position.set(3.4,.55,-1);group.add(ico);
   /* red torus knot accent */
   const knot=new THREE.Mesh(
-    new THREE.TorusKnotGeometry(.85,.26,110,14),
-    new THREE.MeshBasicMaterial({color:0xe8442e,wireframe:true,transparent:true,opacity:.42}));
-  knot.position.set(-4.9,-2.5,-.5);group.add(knot);
+    new THREE.TorusKnotGeometry(.58,.17,110,14),
+    new THREE.MeshBasicMaterial({color:0xe8442e,wireframe:true,transparent:true,opacity:.14}));
+  knot.position.set(-5.7,-3.1,-1.2);group.add(knot);
   /* orbiting small octahedrons */
   const orbiters=[];
   for(let i=0;i<4;i++){
@@ -676,7 +676,7 @@ if(window.gsap&&!reduced){
     ico.rotation.x=t*.22+my*.35;ico.rotation.y=t*.3+mx*.45;
     ico.position.y=.55+Math.sin(t*.8)*.22;
     knot.rotation.x=t*.4;knot.rotation.y=t*.55;
-    knot.position.y=-2.5+Math.cos(t*.65)*.26;
+    knot.position.y=-3.1+Math.cos(t*.65)*.18;
     orbiters.forEach(m=>{const u=m.userData;
       m.position.set(Math.cos(t*u.s+u.ph)*u.r,u.y+Math.sin(t*.9+u.ph)*.35,Math.sin(t*u.s+u.ph)*1.4-1);
       m.rotation.x=t*1.2;m.rotation.y=t*.9;});
