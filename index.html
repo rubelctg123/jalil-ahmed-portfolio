@@ -211,10 +211,6 @@ form.contact input:focus,form.contact select:focus,form.contact textarea:focus{o
 footer{background:var(--dark);color:var(--muted-d);border-top:1px solid #ffffff1c;padding:36px 0}
 .foot-in{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
 footer .logo{color:var(--cream)}
-@media(prefers-reduced-motion:reduce){
- .marquee-track,.chip,.ring-badge,.eyebrow::before{animation:none}
- html{scroll-behavior:auto}
-}
 </style>
 </head>
 <body>
@@ -488,7 +484,7 @@ const CONFIG={
   waTextEn:"Assalamu alaikum, I came from your website."
 };
 let LANG='bn';
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduced=false; /* owner decision 26 Dec 2026: animations always run, even when OS reduce-motion is on */
 const isMobile=innerWidth<760;
 function waLink(text){return 'https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(text||(LANG==='bn'?CONFIG.waTextBn:CONFIG.waTextEn));}
 function refreshWa(){document.getElementById('waBtn').href=waLink();document.getElementById('waDirect').href=waLink();}
