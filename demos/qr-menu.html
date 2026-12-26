@@ -1,0 +1,42 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QR Menu Demo — Jalil Ahmed</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0;font-family:'Hind Siliguri',system-ui,sans-serif}body{background:#f4eee4;color:#17130e}
+header{padding:34px 6vw 10px;text-align:center}h1{font-family:Syne,sans-serif;font-size:clamp(30px,6vw,52px)}h1 span{color:#e8442e}
+p.sub{color:#6b5f4e;margin-top:6px}.cats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:22px 6vw}
+.cats button{border:2px solid #17130e;background:#fff;border-radius:999px;padding:8px 20px;font-weight:700;cursor:pointer;font-size:16px}
+.cats button.on{background:#17130e;color:#f4eee4}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;padding:10px 6vw 40px;max-width:1100px;margin:auto}
+.item{background:#fff;border-radius:20px;padding:22px;box-shadow:0 12px 30px #17130e14}.item .emo{font-size:40px}
+.item h3{margin:10px 0 4px;font-size:20px}.item p{color:#6b5f4e;font-size:15px}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:16px}.price{font-family:Syne,sans-serif;font-size:22px;color:#e8442e}
+.add{background:#e8442e;color:#fff;border:0;border-radius:999px;padding:9px 18px;font-weight:700;cursor:pointer;font-size:15px}
+.cart{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;background:#17130e;color:#f4eee4;border-radius:999px;padding:14px 26px;font-weight:700;box-shadow:0 16px 40px #0005;display:none;z-index:5}
+.note{text-align:center;color:#6b5f4e;padding:0 6vw 110px;font-size:14px}a{color:#e8442e;font-weight:700}</style></head><body>
+<header><h1>স্বাদ <span>ঘর</span></h1><p class="sub">QR স্ক্যান করলেই মেনু — নমুনা ডেমো (Sample QR menu demo)</p></header>
+<div class="cats" id="cats"></div>
+<main class="grid" id="grid"></main>
+<p class="note">এটি একটি লাইভ নমুনা। আপনার রেস্টুরেন্টের জন্য এমন মেনু বানাতে <a href="../index.html#contact">যোগাযোগ করুন</a>।</p>
+<div class="cart" id="cart"></div>
+<script>
+const MENU=[
+ {c:'ভাত ও বিরিয়ানি',e:'🍛',n:'চিকেন বিরিয়ানি',d:'সুগন্ধি চাল, মুরগি, ডিম ও সালাদ',p:220},
+ {c:'ভাত ও বিরিয়ানি',e:'🍚',n:'বিফ তেহারি',d:'সরিষার তেলে রান্না ঐতিহ্যবাহী তেহারি',p:260},
+ {c:'ভাত ও বিরিয়ানি',e:'🐟',n:'ইলিশ ভাত',d:'সরিষা ইলিশ, ভাত ও ডাল',p:380},
+ {c:'ফাস্ট ফুড',e:'🍔',n:'চিকেন বার্গার',d:'ক্রিসপি চিকেন, চিজ ও স্পেশাল সস',p:180},
+ {c:'ফাস্ট ফুড',e:'🍕',n:'চিজ পিৎজা (৮")',d:'মোজারেলা চিজ ও টমেটো সস',p:350},
+ {c:'ফাস্ট ফুড',e:'🍟',n:'ফ্রেঞ্চ ফ্রাই',d:'মচমচে ফ্রাই, টমেটো সসসহ',p:90},
+ {c:'পানীয়',e:'🥤',n:'কোল্ড কফি',d:'ঠান্ডা দুধ-কফির মিশ্রণ',p:120},
+ {c:'পানীয়',e:'🍹',n:'লেবুর শরবত',d:'তাজা লেবু ও পুদিনা',p:60},
+ {c:'মিষ্টি',e:'🍮',n:'ক্যারামেল পুডিং',d:'ঘরে বানানো নরম পুডিং',p:80},
+];
+const cats=['সব',...new Set(MENU.map(m=>m.c))];let cart={};
+const catsEl=document.getElementById('cats'),grid=document.getElementById('grid'),cartEl=document.getElementById('cart');
+function render(cat){
+ catsEl.innerHTML=cats.map(c=>`<button class="${c===cat?'on':''}" onclick="render('${c}')">${c}</button>`).join('');
+ grid.innerHTML=MENU.filter(m=>cat==='সব'||m.c===cat).map(m=>`<div class="item"><div class="emo">${m.e}</div><h3>${m.n}</h3><p>${m.d}</p><div class="row"><span class="price">৳${m.p}</span><button class="add" onclick="add('${m.n}',${m.p})">যোগ করুন +</button></div></div>`).join('');
+}
+function add(n,p){cart[n]=(cart[n]||{q:0,p});cart[n].q++;const t=Object.values(cart).reduce((s,i)=>s+i.q*i.p,0),q=Object.values(cart).reduce((s,i)=>s+i.q,0);
+ cartEl.style.display='block';cartEl.textContent=`🛒 ${q}টি আইটেম · মোট ৳${t} — অর্ডার নিশ্চিত করতে কাউন্টারে দেখান`;}
+render('সব');
+</script></body></html>

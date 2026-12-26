@@ -1,0 +1,1 @@
+{"action":{"default_popup":"popup.html","default_title":"Page Notes"},"description":"Save a quick note for the current page and copy page details in one click.","manifest_version":3,"name":"Page Notes — Sample Extension","permissions":["storage","activeTab"],"version":"1.0.0"}

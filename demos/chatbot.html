@@ -1,0 +1,43 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Chatbot Demo — Jalil Ahmed</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0;font-family:'Hind Siliguri',system-ui,sans-serif}body{background:#12100d;color:#f4eee4;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:34px 5vw}
+h1{font-family:Syne,sans-serif;font-size:clamp(28px,6vw,46px);text-align:center}h1 span{color:#ff5a3c}
+p.sub{color:#b8ab96;margin:8px 0 26px;text-align:center}
+.phone{width:min(430px,100%);background:#1c1915;border:1px solid #ffffff22;border-radius:28px;overflow:hidden;box-shadow:0 30px 70px #000a}
+.head{background:#e8442e;padding:16px 20px;font-weight:700;font-size:18px}.head small{display:block;font-weight:400;opacity:.9;font-size:13px}
+#log{height:400px;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:82%;padding:11px 15px;border-radius:18px;line-height:1.5;font-size:15.5px}
+.bot{background:#2b2620;align-self:flex-start;border-bottom-left-radius:4px}.me{background:#e8442e;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 18px 12px}.chips button{background:#2b2620;color:#f4eee4;border:1px solid #ffffff2a;border-radius:999px;padding:7px 14px;cursor:pointer;font-size:14px}
+form{display:flex;gap:8px;padding:14px;border-top:1px solid #ffffff1c}input{flex:1;background:#2b2620;border:0;border-radius:999px;padding:12px 18px;color:#fff;font-size:15px;outline:none}
+form button{background:#e8442e;color:#fff;border:0;border-radius:999px;padding:12px 22px;font-weight:700;cursor:pointer}
+.note{color:#b8ab96;margin-top:24px;font-size:14px;text-align:center}a{color:#ff5a3c;font-weight:700}</style></head><body>
+<h1>AI <span>Chatbot</span> ডেমো</h1><p class="sub">নিচের বোতাম চাপুন বা নিজে লিখে জিজ্ঞেস করুন — বাংলা ও ইংরেজি দুটোই বোঝে।</p>
+<div class="phone"><div class="head">🤖 স্বাদ ঘর সহকারী<small>সাধারণত সঙ্গে সঙ্গে উত্তর দেয়</small></div>
+<div id="log"></div>
+<div class="chips">
+<button onclick="ask('মেনু দেখাও')">🍛 মেনু</button><button onclick="ask('দাম কত?')">💰 দাম</button>
+<button onclick="ask('খোলা কখন?')">🕐 সময়</button><button onclick="ask('ডেলিভারি আছে?')">🛵 ডেলিভারি</button>
+<button onclick="ask('What are your prices?')">English</button></div>
+<form id="f"><input id="in" placeholder="আপনার প্রশ্ন লিখুন…" autocomplete="off"><button>পাঠান</button></form></div>
+<p class="note">এটি একটি লাইভ নমুনা চ্যাটবট। আপনার ব্যবসার জন্য এমন বট বানাতে <a href="../index.html#contact">যোগাযোগ করুন</a>।</p>
+<script>
+const log=document.getElementById('log');
+function add(t,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight;}
+const RULES=[
+ [/মেনু|menu|খাবার|food/i,'আমাদের জনপ্রিয় আইটেম: চিকেন বিরিয়ানি ৳২২০, বিফ তেহারি ৳২৬০, চিকেন বার্গার ৳১৮০, কোল্ড কফি ৳১২০। পুরো মেনু দেখতে QR মেনু ডেমোটি খুলুন!'],
+ [/দাম|price|cost|কত/i,'দাম শুরু মাত্র ৳৬০ থেকে। বিরিয়ানি ৳২২০, বার্গার ৳১৮০, পিৎজা ৳৩৫০। কোন আইটেমের দাম জানতে চান?'],
+ [/খোলা|সময়|open|time|কখন/i,'আমরা প্রতিদিন সকাল ৯টা থেকে রাত ১১টা পর্যন্ত খোলা থাকি।'],
+ [/ডেলিভারি|delivery|হোম/i,'হ্যাঁ, ৩ কিলোমিটারের মধ্যে হোম ডেলিভারি আছে। ডেলিভারি চার্জ ৳৪০, ৳৫০০+ অর্ডারে ফ্রি!'],
+ [/ঠিকানা|address|কোথায়|where/i,'আমাদের ঠিকানা: জিইসি মোড়, চট্টগ্রাম। (নমুনা ঠিকানা)'],
+ [/অর্ডার|order/i,'অর্ডার করতে আইটেমের নাম লিখুন, অথবা WhatsApp-এ মেসেজ করুন — আমরা নিশ্চিত করে জানাবো।'],
+ [/hello|hi|হ্যালো|আসসালামু/i,'আসসালামু আলাইকুম! 👋 আমি স্বাদ ঘরের সহকারী। মেনু, দাম, সময় বা ডেলিভারি সম্পর্কে জিজ্ঞেস করুন।'],
+ [/ধন্যবাদ|thank/i,'আপনাকেও ধন্যবাদ! 😊 আর কিছু জানতে চাইলে জিজ্ঞেস করুন।'],
+];
+function reply(q){for(const[r,a]of RULES)if(r.test(q))return a;
+ return 'দুঃখিত, এটা আমি এখনো শিখিনি। মেনু, দাম, সময় বা ডেলিভারি সম্পর্কে জিজ্ঞেস করে দেখুন — অথবা সরাসরি মানুষের সাথে কথা বলতে WhatsApp করুন।';}
+function ask(q){add(q,'me');setTimeout(()=>add(reply(q),'bot'),450);}
+document.getElementById('f').onsubmit=e=>{e.preventDefault();const v=document.getElementById('in').value.trim();if(!v)return;document.getElementById('in').value='';ask(v);};
+add('আসসালামু আলাইকুম! 👋 আমি আপনার সহকারী। কী জানতে চান?','bot');
+</script></body></html>

@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShopTrack — Sales Dashboard</title>
+<style>
+*{box-sizing:border-box;margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif}body{background:#f3f5fb;color:#182034}
+header{padding:22px 5vw;background:#182034;color:#fff;display:flex;justify-content:space-between}
+main{padding:28px 5vw}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}
+.s,.panel{background:#fff;border-radius:16px;padding:20px;box-shadow:0 6px 20px #18203414}
+.s small{color:#6b7690}.s div{font-size:30px;font-weight:800;margin-top:6px}
+table{width:100%;border-collapse:collapse;margin-top:14px}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid #e6eaf3}
+.low{color:#c62828;font-weight:700}.ok{color:#178a4c;font-weight:700}
+.bar{height:12px;background:#e6eaf3;border-radius:99px;margin:8px 0 16px}.bar i{display:block;height:100%;background:#3b6fe0;border-radius:99px}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<header><b>ShopTrack</b><span>December 2026</span></header>
+<main><section class="stats">
+<div class="s"><small>Sales this month</small><div>$4,820</div></div>
+<div class="s"><small>Orders</small><div>312</div></div>
+<div class="s"><small>Products in stock</small><div>1,240</div></div>
+<div class="s"><small>Low-stock alerts</small><div>7</div></div></section>
+<section class="panel"><h3>Weekly sales</h3>
+<p>Week 1</p><div class="bar"><i style="width:55%"></i></div>
+<p>Week 2</p><div class="bar"><i style="width:72%"></i></div>
+<p>Week 3</p><div class="bar"><i style="width:64%"></i></div>
+<p>Week 4</p><div class="bar"><i style="width:88%"></i></div></section>
+<section class="panel" style="margin-top:22px"><h3>Inventory</h3><table>
+<tr><th>Product</th><th>Stock</th><th>Status</th></tr>
+<tr><td>Rice 5kg</td><td>140</td><td class="ok">In stock</td></tr>
+<tr><td>Cooking oil 1L</td><td>12</td><td class="low">Reorder soon</td></tr>
+<tr><td>Sugar 1kg</td><td>86</td><td class="ok">In stock</td></tr>
+<tr><td>Tea 200g</td><td>5</td><td class="low">Reorder soon</td></tr>
+</table></section></main></body></html>
