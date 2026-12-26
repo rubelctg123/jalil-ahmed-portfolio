@@ -1,0 +1,18 @@
+name: Unzip site
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o portfolio-website.zip
+          cp -a portfolio-website/. .
+          rm -rf portfolio-website portfolio-website.zip __MACOSX .github/workflows/unzip.yml
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git commit -m "Extract portfolio website"
+          git push
