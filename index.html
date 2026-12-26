@@ -608,11 +608,7 @@ if(window.gsap&&!reduced){
     gsap.from(el,{y:46,opacity:0,duration:.85,ease:'power3.out',
       scrollTrigger:{trigger:el,start:'top 88%'}});
   });
-  /* parallax: hero name drifts slower than page */
-  gsap.to('#heroName',{y:-46,ease:'none',
-    scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
-  gsap.to('#heroVisual',{y:56,ease:'none',
-    scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
+  /* no scroll parallax on hero name: greeting must keep its gap below AHMED (owner feedback 26 Dec) */
 }
 
 /* ===== Three.js hero scene: rotating wireframe + particles, mouse-reactive ===== */
@@ -638,14 +634,14 @@ if(window.gsap&&!reduced){
   knot.position.set(-4.9,-2.5,-.5);group.add(knot);
   /* orbiting small octahedrons */
   const orbiters=[];
-  for(let i=0;i<7;i++){
+  for(let i=0;i<4;i++){
     const m=new THREE.Mesh(new THREE.OctahedronGeometry(.16+Math.random()*.14),
       new THREE.MeshBasicMaterial({color:i%3?0x17130e:0xe8442e,wireframe:true,transparent:true,opacity:.75}));
     m.userData={r:2.6+Math.random()*2.4,s:.25+Math.random()*.5,ph:Math.random()*6.28,y:(Math.random()-.5)*3.4};
     group.add(m);orbiters.push(m);
   }
   /* particle field */
-  const P=isMobile?420:950,pos=new Float32Array(P*3),col=new Float32Array(P*3);
+  const P=isMobile?180:360,pos=new Float32Array(P*3),col=new Float32Array(P*3);
   const cInk=new THREE.Color(0x17130e),cRed=new THREE.Color(0xe8442e);
   for(let i=0;i<P;i++){
     pos[i*3]=(Math.random()-.5)*17;pos[i*3+1]=(Math.random()-.5)*9.5;pos[i*3+2]=(Math.random()-.5)*5-1;
@@ -655,7 +651,7 @@ if(window.gsap&&!reduced){
   const pGeo=new THREE.BufferGeometry();
   pGeo.setAttribute('position',new THREE.BufferAttribute(pos,3));
   pGeo.setAttribute('color',new THREE.BufferAttribute(col,3));
-  const points=new THREE.Points(pGeo,new THREE.PointsMaterial({size:.05,vertexColors:true,transparent:true,opacity:.75}));
+  const points=new THREE.Points(pGeo,new THREE.PointsMaterial({size:.035,vertexColors:true,transparent:true,opacity:.55}));
   group.add(points);
   function size(){
     const w=canvas.clientWidth,h=canvas.clientHeight;
