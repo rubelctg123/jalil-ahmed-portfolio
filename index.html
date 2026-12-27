@@ -144,7 +144,7 @@ section{padding:104px 0;position:relative;scroll-margin-top:76px}
 .ring-zone:active{cursor:grabbing}
 .ring{position:absolute;left:50%;top:46%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
 .ring-card{position:absolute;left:-130px;top:-175px;width:260px;height:350px;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 30px 60px #17130e33;text-decoration:none;color:var(--ink);backface-visibility:hidden}
-.ring-card img{height:60%;width:100%;object-fit:cover}
+.ring-card img{height:60%;width:100%;object-fit:cover;-webkit-user-drag:none;user-select:none}
 .ring-card .rc-body{padding:16px 20px}
 .ring-card h3{font-family:Syne,'Hind Siliguri',sans-serif;font-size:21px;line-height:1.2}
 .ring-card p{color:var(--muted);font-size:15px;margin-top:4px}
@@ -578,9 +578,10 @@ if(!reduced){
   function auto(){clearInterval(autoT);if(reduced)return;
     autoT=setInterval(()=>{if(!dragging&&document.visibilityState==='visible')target-=step;},3400);}
   auto();
-  zone.addEventListener('pointerdown',e=>{dragging=true;moved=0;startX=e.clientX;startTarget=target;zone.setPointerCapture(e.pointerId);});
+  zone.addEventListener('pointerdown',e=>{dragging=true;moved=0;startX=e.clientX;startTarget=target;}); /* no pointer capture here: it retargets the click and kills the card link on desktop mouse */
   zone.addEventListener('pointermove',e=>{if(!dragging)return;
     const dx=e.clientX-startX;moved=Math.max(moved,Math.abs(dx));
+    if(moved>9&&!zone.hasPointerCapture(e.pointerId)){try{zone.setPointerCapture(e.pointerId);}catch(_){}}
     target=startTarget+dx*.32;});
   function endDrag(){if(!dragging)return;dragging=false;snap();auto();}
   zone.addEventListener('pointerup',endDrag);
